@@ -13,4 +13,6 @@ echo "Running on $(hostname):"
 module load Anaconda3
 source activate brainharmonix
 
+# pip install SimpleITK==2.5.8 nilearn==0.11.1 requests==2.32.3 lxml==5.4.0
+
 python scripts/02_extract_preproc_abide_roi.py
