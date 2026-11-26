@@ -1,0 +1,10 @@
+Running on desktop6.hpc.itu.dk:
+[_add_readme_to_default_data_locations] Added README.md to /home/miejo/nilearn_data
+[get_dataset_dir] Dataset created in /home/miejo/nilearn_data/schaefer_2018
+[fetch_single_file] Downloading data from https://raw.githubusercontent.com/ThomasYeoLab/CBIG/v0.14.3-Update_Yeo2011_Schaefer2018_labelname/stable_projects/brain_parcellation/Schaefer2018_LocalGlobal/Parcellations/MNI/Schaefer2018_400Parcels_17Networks_order.txt ...
+[fetch_single_file]  ...done. (1 seconds, 0 min)
+
+[fetch_single_file] Downloading data from https://raw.githubusercontent.com/ThomasYeoLab/CBIG/v0.14.3-Update_Yeo2011_Schaefer2018_labelname/stable_projects/brain_parcellation/Schaefer2018_LocalGlobal/Parcellations/MNI/Schaefer2018_400Parcels_17Networks_order_FSLMNI152_1mm.nii.gz ...
+[fetch_single_file]  ...done. (1 seconds, 0 min)
+
+Formatting Modalities:   0%|          | 0/636 [00:00<?, ?it/s]Formatting Modalities:   0%|          | 1/636 [00:14<2:31:07, 14.28s/it]Formatting Modalities:   0%|          | 2/636 [00:34<3:07:46, 17.77s/it]Formatting Modalities:   0%|          | 3/636 [00:53<3:15:43, 18.55s/it]Formatting Modalities:   1%|          | 4/636 [01:06<2:48:53, 16.03s/it]Formatting Modalities:   1%|          | 5/636 [01:18<2:33:23, 14.58s/it]Formatting Modalities:   1%|          | 6/636 [01:36<2:47:59, 16.00s/it]Formatting Modalities:   1%|          | 7/636 [01:56<3:00:48, 17.25s/it]slurmstepd: error: *** JOB 201004 ON desktop6 CANCELLED AT 2026-11-26T12:30:22 ***
