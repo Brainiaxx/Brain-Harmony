@@ -1,0 +1,5 @@
+=== BrainHarmonix Stage0 Embedding Extraction ===
+Configuration file: configs/harmonizer/stage0_embed/conf_embed_downstream.py
+=== Starting Training ===
+Activating Environment
+/var/spool/slurmd/job181969/slurm_script: line 29: accelerate: command not found
