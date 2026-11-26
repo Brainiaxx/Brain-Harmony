@@ -1,0 +1,5 @@
+Running on desktop6.hpc.itu.dk:
+Traceback (most recent call last):
+  File "/home/miejo/Brain-Harmony/scripts/02_extract_preproc_abide_roi.py", line 8, in <module>
+    import SimpleITK as sitk
+ModuleNotFoundError: No module named 'SimpleITK'
