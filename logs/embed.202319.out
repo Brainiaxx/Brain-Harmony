@@ -1,0 +1,22 @@
+=== BrainHarmonix Stage0 Embedding Extraction ===
+Configuration file: configs/harmonizer/stage0_embed/conf_embed_downstream.py
+=== Starting Training ===
+Activating Environment
+The following values were not passed to `accelerate launch` and had defaults used instead:
+	`--num_cpu_threads_per_process` was set to `48` to improve out-of-box performance
+To avoid this warning pass in values for each of the problematic parameters or run `accelerate config`.
+Traceback (most recent call last):
+  File "/home/miejo/Brain-Harmony/modules/harmonizer/stage0_embed/embedding_downstream.py", line 14, in <module>
+    from datasets.datasets import get_downstream_fusion_dataset
+ModuleNotFoundError: No module named 'datasets'
+Traceback (most recent call last):
+  File "/home/miejo/.conda/envs/brainharmonix/bin/accelerate", line 6, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/accelerate/commands/accelerate_cli.py", line 43, in main
+    args.func(args)
+  File "/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/accelerate/commands/launch.py", line 837, in launch_command
+    simple_launcher(args)
+  File "/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/accelerate/commands/launch.py", line 354, in simple_launcher
+    raise subprocess.CalledProcessError(returncode=process.returncode, cmd=cmd)
+subprocess.CalledProcessError: Command '['/home/miejo/.conda/envs/brainharmonix/bin/python3.12', 'modules/harmonizer/stage0_embed/embedding_downstream.py', '--config=configs/harmonizer/stage0_embed/conf_embed_downstream.py']' returned non-zero exit status 1.
