@@ -25,6 +25,9 @@ echo "Activating Environment"
 module load Anaconda3
 source activate brainharmonix
 
+# The repo's datasets package is not installed in the conda env.
+export PYTHONPATH="$PWD"
+
 # Run
 accelerate launch \
     --main_process_port 9999 \
