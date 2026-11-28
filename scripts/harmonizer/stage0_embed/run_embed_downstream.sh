@@ -2,7 +2,8 @@
 
 #SBATCH --job-name=brainharmonix-embed
 #SBATCH --output=logs/embed.%j.out
-#SBATCH --cpus-per-task=2
+#SBATCH --cpus-per-task=4
+#SBATCH --mem=64G
 #SBATCH --gres=gpu:1
 #SBATCH --time=08:00:00
 #SBATCH --partition=acltr

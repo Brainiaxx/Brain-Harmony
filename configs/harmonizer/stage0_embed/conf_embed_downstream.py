@@ -28,7 +28,7 @@ def get_config():
     config = ml_collections.ConfigDict()
 
     config.seed = 1234
-    config.num_workers = 10
+    config.num_workers = 2
     config.exp_category = "fmri/ukb_abcd_pretrain"
 
     config.fmri_pretrain_weights = "checkpoints/harmonix-f/model.pth"
