@@ -7,7 +7,7 @@
 #SBATCH --gres=gpu:1
 #SBATCH --time=08:00:00
 #SBATCH --partition=acltr
-#SBATCH --exclude=cn[8,14-17],desktop[1,6-8,12,15],asus1,dgx1
+#SBATCH --exclude=cn[3-6,8,12,14-17],desktop[1,3-9,12,15],asus1,asus2,dgx1
 
 # Get parameters
 config_file=$1
