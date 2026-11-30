@@ -833,11 +833,11 @@ class GenerateEmbedDataset_downstream(Dataset):
 
             return tensor.squeeze(), np.squeeze(arr["label"]), arr["attn_mask"].squeeze()
             
-        except FileNotFoundError:
-            # If the subject was dropped during Stage 0 TR filtering, randomly pick a valid one
-            import random
-            print(f"Warning: File missing {filepath}. Skipping.")
-            return self.__getitem__(random.randint(0, len(self.samples) - 1))
+        except FileNotFoundError as exc:
+            raise FileNotFoundError(
+                f"Missing embedding {filepath}. Stage 0 dropped this subject, "
+                "usually because its site is absent from TR.json."
+            ) from exc
 
 
 def get_dataset(name, **kwargs):

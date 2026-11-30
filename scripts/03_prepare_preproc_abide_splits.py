@@ -21,6 +21,12 @@ def main():
         
         if os.path.exists(t1_path) and os.path.exists(fmri_path):
             site_id = row.get('SITE_ID', 'Unknown')
+            # CMU is one phenotype site with two scanners and two TRs.
+            # The split key has to match TR.json, which stores CMU_a and CMU_b.
+            if sid.startswith("CMU_a"):
+                site_id = "CMU_a"
+            elif sid.startswith("CMU_b"):
+                site_id = "CMU_b"
             valid_subjects.append({
                 # Prepend the site and a slash so datasets.py can parse it correctly
                 "id": f"{site_id}/sub-{sid}", 

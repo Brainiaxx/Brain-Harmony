@@ -527,7 +527,7 @@ def main(args):
                     latest=True,
                 )
         max_accuracy = max(max_accuracy, test_stats["f1score"])
-        print(f"Max accuracy: {max_accuracy:.2f}%")
+        print(f"Best F1: {max_accuracy:.3f}")
 
         if log_writer is not None:
             log_writer.add_scalar("perf/test_acc1", test_stats["acc1"], epoch)
@@ -574,7 +574,7 @@ def main(args):
         "test_acc1",
         "test_f1score",
     ]
-    csv_file = "output_dir/results.csv"
+    csv_file = os.path.join(args.output_dir, "results.csv")
     write_header = not os.path.exists(csv_file)
 
     row_name = f"{args.dataset_name}_split{args.split_seed}"
