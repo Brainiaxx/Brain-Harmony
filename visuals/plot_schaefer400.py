@@ -1,6 +1,6 @@
 """Schaefer 400 parcellation on the MNI152 template.
 
-Filled color is the Yeo 17-network color from the atlas look-up table.
+Each parcel is filled with one flat Yeo 17-network color.
 Black lines are the boundaries of the 400 individual parcels.
 
     python visuals/plot_schaefer400.py
@@ -60,8 +60,21 @@ def add_parcel_boundaries(display, img, linewidths: float = 0.45) -> None:
         )
 
 
+def solid_network_lut(lut):
+    """One color per Yeo network. Per-parcel tints just add noise at this scale."""
+    out = lut.copy()
+    canon = {}
+    for i, row in out.iterrows():
+        if int(row["index"]) == 0:
+            continue
+        name = network_of(row["name"])
+        color = canon.setdefault(name, row["color"])
+        out.at[i, "color"] = color
+    return out
+
+
 def _reserve_caption_space(fig, bottom: float, top: float) -> None:
-    """Keep the slice row between the subtitle and the legend."""
+    """Keep the slice row between the title and the legend."""
     axes = [ax for ax in fig.axes if ax.get_visible()]
     boxes = [ax.get_position() for ax in axes]
     y0 = min(box.y0 for box in boxes)
@@ -101,47 +114,46 @@ def main() -> None:
         resolution_mm=2,
     )
     img = nib.load(atlas.maps)
+    lut = solid_network_lut(atlas.lut)
 
-    fig = plt.figure(figsize=(13.5, 6.4))
+    fig = plt.figure(figsize=(14.2, 6.6))
     display = plotting.plot_roi(
         img,
-        cmap=atlas.lut,
+        cmap=lut,
         display_mode="z",
         cut_coords=CUTS,
         figure=fig,
         colorbar=False,
-        annotate=True,
+        annotate=False,
         draw_cross=False,
         black_bg=False,
         dim=-0.35,
         alpha=0.95,
         title=None,
     )
+    display.annotate(left_right=True, positions=True, size=18)
     add_parcel_boundaries(display, img)
-    _reserve_caption_space(fig, bottom=0.22, top=0.84)
+    # Nilearn repositions the slices from display.rect on every draw.
+    bottom, top = 0.48, 0.88
+    display.rect = (0.0, bottom, 1.0, top)
+    _reserve_caption_space(fig, bottom=bottom, top=top)
 
-    fig.suptitle("Schaefer 400 parcellation", fontsize=14, y=0.98)
-    fig.text(
-        0.5,
-        0.915,
-        "Shade is the Yeo 17-network color (each parcel is a slightly different tint). "
-        "Black lines are the 400 parcel boundaries.",
-        ha="center",
-        va="center",
-        fontsize=9.5,
-        color="#333333",
-    )
-    handles = network_legend(atlas.lut)
+    fig.suptitle("Schaefer 400 parcellation", fontsize=22, y=0.96)
+    handles = network_legend(lut)
     handles.append(
-        Line2D([0], [0], color="black", linewidth=1.2, label="Parcel boundary")
+        Line2D([0], [0], color="black", linewidth=2.0, label="Parcel boundary")
     )
     fig.legend(
         handles=handles,
-        loc="lower center",
-        ncol=6,
+        loc="upper center",
+        ncol=4,
         frameon=False,
-        fontsize=8.5,
-        bbox_to_anchor=(0.5, 0.01),
+        fontsize=14,
+        handlelength=1.6,
+        handleheight=1.1,
+        columnspacing=1.2,
+        labelspacing=0.55,
+        bbox_to_anchor=(0.5, 0.46),
     )
     fig.savefig(OUT, dpi=200, bbox_inches="tight", facecolor="white")
     print(OUT)
