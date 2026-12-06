@@ -1,0 +1,175 @@
+Running on cn7.hpc.itu.dk:
+Activating Environment
+Run finetuning
+The following values were not passed to `accelerate launch` and had defaults used instead:
+	`--num_processes` was set to a value of `1`
+	`--num_machines` was set to a value of `1`
+	`--mixed_precision` was set to a value of `'no'`
+	`--num_cpu_threads_per_process` was set to `48` to improve out-of-box performance
+To avoid this warning pass in values for each of the problematic parameters or run `accelerate config`.
+/home/miejo/Brain-Harmony/modules/harmonizer/util/misc.py:265: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  self._scaler = torch.cuda.amp.GradScaler()
+Not using distributed mode
+[06:13:41.052957] job dir: /home/miejo/Brain-Harmony/modules/harmonizer/stage2_finetune
+[06:13:41.053013] Namespace(batch_size=1,
+epochs=50,
+accum_iter=16,
+model='vit_base_patch16',
+input_size=224,
+drop_path=0.1,
+clip_grad=None,
+weight_decay=0.05,
+lr=0.0005,
+blr=0.001,
+layer_decay=0.65,
+min_lr=1e-06,
+warmup_epochs=5,
+color_jitter=None,
+aa='rand-m9-mstd0.5-inc1',
+smoothing=0.1,
+reprob=0.25,
+remode='pixel',
+recount=1,
+resplit=False,
+mixup=0,
+cutmix=0,
+cutmix_minmax=None,
+mixup_prob=1.0,
+mixup_switch_prob=0.5,
+mixup_mode='batch',
+finetune='checkpoints/harmonizer/model.pth',
+global_pool=True,
+encoders_freeze=False,
+data_path='/datasets01/imagenet_full_size/061417/',
+nb_classes=2,
+output_dir='experiments/stage2_finetune/AbideI',
+log_dir='experiments/stage2_finetune/AbideI',
+device='cuda',
+seed=0,
+resume='',
+start_epoch=0,
+eval=False,
+dist_eval=False,
+num_workers=4,
+pin_mem=True,
+world_size=1,
+local_rank=-1,
+dist_on_itp=False,
+dist_url='env://',
+dataset_name='AbideI',
+split_seed='0',
+distributed=False)
+[06:13:41.183052] Sampler_train = <torch.utils.data.distributed.DistributedSampler object at 0x7f9aee933140>
+[06:13:56.657735] Load pre-trained checkpoint from: checkpoints/harmonizer/model.pth
+[06:13:56.697642] _IncompatibleKeys(missing_keys=['head.weight', 'head.bias', 'fc_norm.weight', 'fc_norm.bias'], unexpected_keys=['dec_latent_token_positional_embedding', 'mask_token', 'decoder_pos_embed', 'norm.weight', 'norm.bias', 'decoder_embed.weight', 'decoder_embed.bias', 'decoder_blocks.0.norm1.weight', 'decoder_blocks.0.norm1.bias', 'decoder_blocks.0.attn.qkv.weight', 'decoder_blocks.0.attn.qkv.bias', 'decoder_blocks.0.attn.proj.weight', 'decoder_blocks.0.attn.proj.bias', 'decoder_blocks.0.norm2.weight', 'decoder_blocks.0.norm2.bias', 'decoder_blocks.0.mlp.fc1.weight', 'decoder_blocks.0.mlp.fc1.bias', 'decoder_blocks.0.mlp.fc2.weight', 'decoder_blocks.0.mlp.fc2.bias', 'decoder_blocks.1.norm1.weight', 'decoder_blocks.1.norm1.bias', 'decoder_blocks.1.attn.qkv.weight', 'decoder_blocks.1.attn.qkv.bias', 'decoder_blocks.1.attn.proj.weight', 'decoder_blocks.1.attn.proj.bias', 'decoder_blocks.1.norm2.weight', 'decoder_blocks.1.norm2.bias', 'decoder_blocks.1.mlp.fc1.weight', 'decoder_blocks.1.mlp.fc1.bias', 'decoder_blocks.1.mlp.fc2.weight', 'decoder_blocks.1.mlp.fc2.bias', 'decoder_blocks.2.norm1.weight', 'decoder_blocks.2.norm1.bias', 'decoder_blocks.2.attn.qkv.weight', 'decoder_blocks.2.attn.qkv.bias', 'decoder_blocks.2.attn.proj.weight', 'decoder_blocks.2.attn.proj.bias', 'decoder_blocks.2.norm2.weight', 'decoder_blocks.2.norm2.bias', 'decoder_blocks.2.mlp.fc1.weight', 'decoder_blocks.2.mlp.fc1.bias', 'decoder_blocks.2.mlp.fc2.weight', 'decoder_blocks.2.mlp.fc2.bias', 'decoder_blocks.3.norm1.weight', 'decoder_blocks.3.norm1.bias', 'decoder_blocks.3.attn.qkv.weight', 'decoder_blocks.3.attn.qkv.bias', 'decoder_blocks.3.attn.proj.weight', 'decoder_blocks.3.attn.proj.bias', 'decoder_blocks.3.norm2.weight', 'decoder_blocks.3.norm2.bias', 'decoder_blocks.3.mlp.fc1.weight', 'decoder_blocks.3.mlp.fc1.bias', 'decoder_blocks.3.mlp.fc2.weight', 'decoder_blocks.3.mlp.fc2.bias', 'decoder_blocks.4.norm1.weight', 'decoder_blocks.4.norm1.bias', 'decoder_blocks.4.attn.qkv.weight', 'decoder_blocks.4.attn.qkv.bias', 'decoder_blocks.4.attn.proj.weight', 'decoder_blocks.4.attn.proj.bias', 'decoder_blocks.4.norm2.weight', 'decoder_blocks.4.norm2.bias', 'decoder_blocks.4.mlp.fc1.weight', 'decoder_blocks.4.mlp.fc1.bias', 'decoder_blocks.4.mlp.fc2.weight', 'decoder_blocks.4.mlp.fc2.bias', 'decoder_blocks.5.norm1.weight', 'decoder_blocks.5.norm1.bias', 'decoder_blocks.5.attn.qkv.weight', 'decoder_blocks.5.attn.qkv.bias', 'decoder_blocks.5.attn.proj.weight', 'decoder_blocks.5.attn.proj.bias', 'decoder_blocks.5.norm2.weight', 'decoder_blocks.5.norm2.bias', 'decoder_blocks.5.mlp.fc1.weight', 'decoder_blocks.5.mlp.fc1.bias', 'decoder_blocks.5.mlp.fc2.weight', 'decoder_blocks.5.mlp.fc2.bias', 'decoder_blocks.6.norm1.weight', 'decoder_blocks.6.norm1.bias', 'decoder_blocks.6.attn.qkv.weight', 'decoder_blocks.6.attn.qkv.bias', 'decoder_blocks.6.attn.proj.weight', 'decoder_blocks.6.attn.proj.bias', 'decoder_blocks.6.norm2.weight', 'decoder_blocks.6.norm2.bias', 'decoder_blocks.6.mlp.fc1.weight', 'decoder_blocks.6.mlp.fc1.bias', 'decoder_blocks.6.mlp.fc2.weight', 'decoder_blocks.6.mlp.fc2.bias', 'decoder_blocks.7.norm1.weight', 'decoder_blocks.7.norm1.bias', 'decoder_blocks.7.attn.qkv.weight', 'decoder_blocks.7.attn.qkv.bias', 'decoder_blocks.7.attn.proj.weight', 'decoder_blocks.7.attn.proj.bias', 'decoder_blocks.7.norm2.weight', 'decoder_blocks.7.norm2.bias', 'decoder_blocks.7.mlp.fc1.weight', 'decoder_blocks.7.mlp.fc1.bias', 'decoder_blocks.7.mlp.fc2.weight', 'decoder_blocks.7.mlp.fc2.bias', 'decoder_norm.weight', 'decoder_norm.bias', 'decoder_pred.weight', 'decoder_pred.bias'])
+[06:13:57.201950] Model = VisionTransformer(
+  (pos_drop): Dropout(p=0.0, inplace=False)
+  (blocks): ModuleList(
+    (0): Block(
+      (norm1): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+      (attn): FlashAttention2(
+        (qkv): Linear(in_features=768, out_features=2304, bias=True)
+        (attn_drop): Dropout(p=0.0, inplace=False)
+        (proj): Linear(in_features=768, out_features=768, bias=True)
+        (proj_drop): Dropout(p=0.0, inplace=False)
+      )
+      (drop_path): Identity()
+      (norm2): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+      (mlp): MLP(
+        (fc1): Linear(in_features=768, out_features=3072, bias=True)
+        (act): GELU(approximate='none')
+        (fc2): Linear(in_features=3072, out_features=768, bias=True)
+        (drop): Dropout(p=0.0, inplace=False)
+      )
+    )
+    (1-11): 11 x Block(
+      (norm1): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+      (attn): FlashAttention2(
+        (qkv): Linear(in_features=768, out_features=2304, bias=True)
+        (attn_drop): Dropout(p=0.0, inplace=False)
+        (proj): Linear(in_features=768, out_features=768, bias=True)
+        (proj_drop): Dropout(p=0.0, inplace=False)
+      )
+      (drop_path): DropPath()
+      (norm2): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+      (mlp): MLP(
+        (fc1): Linear(in_features=768, out_features=3072, bias=True)
+        (act): GELU(approximate='none')
+        (fc2): Linear(in_features=3072, out_features=768, bias=True)
+        (drop): Dropout(p=0.0, inplace=False)
+      )
+    )
+  )
+  (head): Linear(in_features=768, out_features=2, bias=True)
+  (fc_norm): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+)
+[06:13:57.201976] number of params (M): 85.25
+[06:13:57.201985] base lr: 8.00e-03
+[06:13:57.201990] actual lr: 5.00e-04
+[06:13:57.201996] number of training samples: 444
+[06:13:57.202001] number of evaluation samples: 96
+[06:13:57.202005] accumulate grad iterations: 16
+[06:13:57.202008] effective batch size: 16
+[06:13:57.205502] criterion = LabelSmoothingCrossEntropy()
+[06:13:57.205515] Start training for 50 epochs
+[06:13:57.206385] log_dir: experiments/stage2_finetune/AbideI
+/home/miejo/Brain-Harmony/modules/harmonizer/stage2_finetune/engine_finetune.py:57: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast():
+[06:14:03.632917] Epoch: [0]  [  0/444]  eta: 0:47:31  lr: 0.000000  loss: 0.6932 (0.6932)  time: 6.4223  data: 1.9775  max mem: 3336
+[06:14:07.856996] Epoch: [0]  [ 20/444]  eta: 0:03:34  lr: 0.000004  loss: 0.6932 (0.6932)  time: 0.2112  data: 0.0001  max mem: 4395
+Traceback (most recent call last):
+  File "/home/miejo/Brain-Harmony/modules/harmonizer/stage2_finetune/main_finetune.py", line 606, in <module>
+    main(args)
+  File "/home/miejo/Brain-Harmony/modules/harmonizer/stage2_finetune/main_finetune.py", line 483, in main
+    train_stats = train_one_epoch(
+                  ^^^^^^^^^^^^^^^^
+  File "/home/miejo/Brain-Harmony/modules/harmonizer/stage2_finetune/engine_finetune.py", line 42, in train_one_epoch
+    for data_iter_step, (samples, targets, attn_mask) in enumerate(
+                                                         ^^^^^^^^^^
+  File "/home/miejo/Brain-Harmony/modules/harmonizer/util/misc.py", line 127, in log_every
+    for obj in iterable:
+               ^^^^^^^^
+  File "/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py", line 701, in __next__
+    data = self._next_data()
+           ^^^^^^^^^^^^^^^^^
+  File "/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py", line 1445, in _next_data
+    return self._process_data(data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py", line 1491, in _process_data
+    data.reraise()
+  File "/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/_utils.py", line 715, in reraise
+    raise exception
+FileNotFoundError: Caught FileNotFoundError in DataLoader worker process 3.
+Original Traceback (most recent call last):
+  File "/home/miejo/Brain-Harmony/datasets/datasets.py", line 829, in __getitem__
+    arr = np.load(filepath)
+          ^^^^^^^^^^^^^^^^^
+  File "/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/numpy/lib/_npyio_impl.py", line 459, in load
+    fid = stack.enter_context(open(os.fspath(file), "rb"))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'experiments/stage0_embed/downstream_embed/AbideI/OHSU~sub-OHSU_0050164.npz'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/_utils/worker.py", line 351, in _worker_loop
+    data = fetcher.fetch(index)  # type: ignore[possibly-undefined]
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/_utils/fetch.py", line 52, in fetch
+    data = [self.dataset[idx] for idx in possibly_batched_index]
+            ~~~~~~~~~~~~^^^^^
+  File "/home/miejo/Brain-Harmony/datasets/datasets.py", line 837, in __getitem__
+    raise FileNotFoundError(
+FileNotFoundError: Missing embedding experiments/stage0_embed/downstream_embed/AbideI/OHSU~sub-OHSU_0050164.npz. Stage 0 dropped this subject, usually because its site is absent from TR.json.
+
+Traceback (most recent call last):
+  File "/home/miejo/.conda/envs/brainharmonix/bin/accelerate", line 6, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/accelerate/commands/accelerate_cli.py", line 43, in main
+    args.func(args)
+  File "/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/accelerate/commands/launch.py", line 837, in launch_command
+    simple_launcher(args)
+  File "/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/accelerate/commands/launch.py", line 354, in simple_launcher
+    raise subprocess.CalledProcessError(returncode=process.returncode, cmd=cmd)
+subprocess.CalledProcessError: Command '['/home/miejo/.conda/envs/brainharmonix/bin/python3.12', 'modules/harmonizer/stage2_finetune/main_finetune.py', '--model', 'vit_base_patch16', '--finetune', 'checkpoints/harmonizer/model.pth', '--dataset_name', 'AbideI', '--nb_classes', '2', '--split_seed', '0', '--batch_size', '1', '--accum_iter', '16', '--num_workers', '4', '--epochs', '50', '--lr', '5e-4', '--layer_decay', '0.65', '--weight_decay', '0.05', '--drop_path', '0.1', '--output_dir', 'experiments/stage2_finetune/AbideI', '--log_dir', 'experiments/stage2_finetune/AbideI']' returned non-zero exit status 1.
