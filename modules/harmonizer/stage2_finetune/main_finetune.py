@@ -418,6 +418,13 @@ def main(args):
     model.to(device)
 
     model_without_ddp = model
+    if args.encoders_freeze:
+        for name, param in model_without_ddp.named_parameters():
+            param.requires_grad = name.startswith(("head.", "fc_norm."))
+        trainable = [
+            name for name, param in model_without_ddp.named_parameters() if param.requires_grad
+        ]
+        print("Training head only: " + ", ".join(trainable))
     n_parameters = sum(p.numel() for p in model.parameters() if p.requires_grad)
 
     print("Model = %s" % str(model_without_ddp))
@@ -470,7 +477,7 @@ def main(args):
     if args.eval:
         test_stats = evaluate(data_loader_val, model, device, args.dataset_name)
         print(
-            f"Accuracy of the network on the {len(dataset_val)} test images: {test_stats['acc1']:.1f}%"
+            f"Accuracy of the network on the {len(dataset_val)} test images: {test_stats['acc1']:.1f}%  f1 {test_stats['f1score']:.3f}"
         )
         exit(0)
 
@@ -496,12 +503,12 @@ def main(args):
 
         test_stats = evaluate(data_loader_val, model, device, args.dataset_name)
         print(
-            f"Accuracy of the network on the {len(dataset_val)} test images: {test_stats['acc1']:.1f}% {test_stats['f1score']:.1f}%"
+            f"Accuracy of the network on the {len(dataset_val)} val images: {test_stats['acc1']:.1f}%  f1 {test_stats['f1score']:.3f}"
         )
 
         test_test_stats = evaluate(data_loader_test, model, device, args.dataset_name)
         print(
-            f"Accuracy of the network on the test dataset {len(dataset_test)} test images: {test_test_stats['acc1']:.1f}% {test_test_stats['f1score']:.1f}%"
+            f"Accuracy of the network on the {len(dataset_test)} test images: {test_test_stats['acc1']:.1f}%  f1 {test_test_stats['f1score']:.3f}"
         )
 
         if args.output_dir:
@@ -562,7 +569,7 @@ def main(args):
     )
     test_stats = evaluate(data_loader_test, model, device, args.dataset_name)
     print(
-        f"Accuracy of the network on the {len(dataset_val)} test images: {test_stats['acc1']:.1f}%"
+        f"Accuracy of the network on the {len(dataset_test)} test images: {test_stats['acc1']:.1f}%  f1 {test_stats['f1score']:.3f}"
     )
 
     header = [

@@ -26,7 +26,10 @@ def train_one_epoch(
     log_writer=None,
     args=None,
 ):
-    model.train(True)
+    if args.encoders_freeze:
+        model.eval()
+    else:
+        model.train(True)
     metric_logger = misc.MetricLogger(delimiter="  ")
     metric_logger.add_meter("lr", misc.SmoothedValue(window_size=1, fmt="{value:.6f}"))
     header = "Epoch: [{}]".format(epoch)
@@ -107,6 +110,8 @@ def evaluate(data_loader, model, device, dataset_name):
 
     model.eval()
 
+    predictions = []
+    labels = []
     batch_idx = 0
     for batch in metric_logger.log_every(data_loader, 10, header):
         images = batch[0]
@@ -142,24 +147,33 @@ def evaluate(data_loader, model, device, dataset_name):
             batch_idx += 1
 
         acc1 = accuracy(output, target, topk=(1,))[0]
-
         predict = np.argmax(output.detach().cpu().numpy(), axis=1)
+        predictions.append(np.ravel(predict))
+        labels.append(np.ravel(target.detach().cpu().numpy()))
 
-        if dataset_name == "PPMI":
-            f1score = f1_score(
-                target.detach().cpu().numpy(), predict, average="weighted"
-            )
-        else:
-            f1score = f1_score(target.detach().cpu().numpy(), predict)
         batch_size = images.shape[0]
         metric_logger.update(loss=loss.item())
         metric_logger.meters["acc1"].update(acc1.item(), n=batch_size)
-        metric_logger.meters["f1score"].update(f1score, n=batch_size)
     metric_logger.synchronize_between_processes()
+
+    all_predictions = np.concatenate(predictions)
+    all_labels = np.concatenate(labels)
+    if dataset_name == "PPMI":
+        f1score = f1_score(
+            all_labels, all_predictions, average="weighted", zero_division=0
+        )
+    else:
+        # Macro F1 gives a constant predictor ~0.33 on a balanced set.
+        # Binary F1 gives "always class 1" ~0.67, which was being saved as best.
+        f1score = f1_score(
+            all_labels, all_predictions, average="macro", zero_division=0
+        )
     print(
-        "* Acc@1 {top1.global_avg:.3f} f1score {f1.global_avg:.3f} loss {losses.global_avg:.3f}".format(
-            top1=metric_logger.acc1, f1=metric_logger.f1score, losses=metric_logger.loss
+        "* Acc@1 {top1.global_avg:.3f} f1score {f1:.3f} loss {losses.global_avg:.3f}".format(
+            top1=metric_logger.acc1, f1=f1score, losses=metric_logger.loss
         )
     )
 
-    return {k: meter.global_avg for k, meter in metric_logger.meters.items()}
+    stats = {k: meter.global_avg for k, meter in metric_logger.meters.items()}
+    stats["f1score"] = float(f1score)
+    return stats

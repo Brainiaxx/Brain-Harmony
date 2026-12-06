@@ -91,16 +91,7 @@ def train(config):
     state_dict = ema_state_dict.copy()
     model_state_dict = fmri_encoder.state_dict()
 
-    for key in list(state_dict.keys()):
-        if (
-            key in model_state_dict
-            and state_dict[key].size() != model_state_dict[key].size()
-        ):
-            print(
-                f"skip param {key} due to size mismatch{state_dict[key].size()} vs {model_state_dict[key].size()}"
-            )
-            del state_dict[key]
-
+    state_dict = utils.align_pretrained_state_dict(state_dict, model_state_dict)
     msg = fmri_encoder.load_state_dict(state_dict, strict=False)
     logging.info(f"load pretrained weights: {msg}")
 

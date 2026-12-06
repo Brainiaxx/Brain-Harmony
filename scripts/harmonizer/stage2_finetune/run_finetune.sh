@@ -51,7 +51,7 @@ python modules/harmonizer/stage2_finetune/main_finetune.py \
     --log_dir experiments/stage2_finetune/harmonizer_vit${ms}_${NUM_LATENT_TOKENS} \
     --epochs 50 \
     --lr 5e-4 --layer_decay 0.65 \
-    --weight_decay 0.05 --drop_path 0.1 \
+    --weight_decay 0.05 --drop_path 0.1 --encoders_freeze \
     --dist_eval \
     --nb_classes 2 \
     --dataset_name ${DATASET_NAME} \

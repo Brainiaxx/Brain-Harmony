@@ -31,6 +31,6 @@ accelerate launch modules/harmonizer/stage2_finetune/main_finetune.py \
     --num_workers 4 \
     --epochs 50 \
     --lr 5e-4 --layer_decay 0.65 \
-    --weight_decay 0.05 --drop_path 0.1 \
+    --weight_decay 0.05 --drop_path 0.1 --encoders_freeze \
     --output_dir experiments/stage2_finetune/AbideI \
     --log_dir experiments/stage2_finetune/AbideI
