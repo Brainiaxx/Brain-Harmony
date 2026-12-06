@@ -7,6 +7,11 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 from libs.flex_transformer import Block
+from modules.harmonizer.stage1_pretrain.models import get_1d_sincos_pos_embed
+
+# fMRI checkpoint grid is 400 x 11. T1 MAE contributes 1200 tokens.
+N_FMRI_TOKENS = 400 * 11
+N_T1_TOKENS = 1200
 
 
 class MLPHead(nn.Module):
@@ -61,7 +66,8 @@ class VisionTransformer(timm.models.vision_transformer.VisionTransformer):
 
         del self.patch_embed
 
-        num_patches = 7200 + 1200
+        num_patches = N_FMRI_TOKENS + N_T1_TOKENS
+        self.n_t1_tokens = N_T1_TOKENS
 
         self.num_latent_tokens = num_latent_tokens
         self.latent_tokens = nn.Parameter(
@@ -74,6 +80,10 @@ class VisionTransformer(timm.models.vision_transformer.VisionTransformer):
         self.pos_embed = nn.Parameter(
             torch.zeros(1, num_patches + 1, kwargs["embed_dim"]), requires_grad=False
         )
+        pos_embed = get_1d_sincos_pos_embed(
+            kwargs["embed_dim"], num_patches, cls_token=True
+        )
+        self.pos_embed.data.copy_(torch.from_numpy(pos_embed).float().unsqueeze(0))
         self.return_attention = return_attention
 
         dpr = [
@@ -138,7 +148,7 @@ class VisionTransformer(timm.models.vision_transformer.VisionTransformer):
 
         pad = torch.ones(
             attn_mask.shape[0],
-            1200 + latent_tokens.shape[1],
+            self.n_t1_tokens + latent_tokens.shape[1],
             dtype=attn_mask.dtype,
             device=attn_mask.device,
         )

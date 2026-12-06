@@ -46,8 +46,8 @@ def get_config():
         batch_size=1,
     )
 
-    # model
-    num_patches = 18
+    # harmonix-f was trained with 400 x 11 temporal patches.
+    num_patches = 11
     config.patch_size = 48
     config.signal_size = (400, config.patch_size * num_patches)
     num_patches_2d = (
@@ -101,7 +101,7 @@ def get_config():
         tr_min=1.5,
         tr_max=1.55,
         standard_time=48 * 0.735,
-        target_num_patches=18,
+        target_num_patches=11,
         return_ori_length=True,
     )
 

@@ -398,20 +398,26 @@ def main(args):
                 print(f"Removing key {k} from pretrained checkpoint")
                 del checkpoint_model[k]
 
+        rebuilt_pos = []
+        if (
+            "pos_embed" in checkpoint_model
+            and checkpoint_model["pos_embed"].shape != state_dict["pos_embed"].shape
+        ):
+            print(
+                "Keeping sine/cosine pos_embed "
+                f"{tuple(state_dict['pos_embed'].shape)}; checkpoint has "
+                f"{tuple(checkpoint_model['pos_embed'].shape)}"
+            )
+            del checkpoint_model["pos_embed"]
+            rebuilt_pos.append("pos_embed")
 
         msg = model.load_state_dict(checkpoint_model, strict=False)
         print(msg)
 
-
+        expected_missing = {"head.weight", "head.bias", *rebuilt_pos}
         if args.global_pool:
-            assert set(msg.missing_keys) == {
-                "head.weight",
-                "head.bias",
-                "fc_norm.weight",
-                "fc_norm.bias",
-            }
-        else:
-            assert set(msg.missing_keys) == {"head.weight", "head.bias"}
+            expected_missing |= {"fc_norm.weight", "fc_norm.bias"}
+        assert set(msg.missing_keys) == expected_missing
 
         trunc_normal_(model.head.weight, std=2e-5)
 

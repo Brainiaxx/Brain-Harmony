@@ -694,8 +694,10 @@ class ABIDE_I_fMRI_Dataset(fmri_BaseDataset):
 
         self.num_patches = math.ceil(original_time_length / self.patch_size)
         if self.target_num_patches is not None:
-            assert self.target_num_patches >= self.num_patches
             self.target_pad_length = self.target_num_patches * self.patch_size
+            if self.num_patches > self.target_num_patches:
+                self.num_patches = self.target_num_patches
+                original_time_length = self.target_pad_length
         else:
             self.target_pad_length = self.num_patches * self.patch_size
 
