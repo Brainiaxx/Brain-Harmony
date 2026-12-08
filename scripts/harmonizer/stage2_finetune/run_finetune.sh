@@ -1,5 +1,26 @@
 #!/bin/bash
 
+#SBATCH --job-name=run-finetune-brainharmonix
+#SBATCH --output=logs/bx_finetune.%j.out
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=64G
+#SBATCH --gres=gpu:1
+#SBATCH --time=08:00:00
+#SBATCH --partition=acltr
+#SBATCH --exclude=cn[3-6,8,12,14-17],desktop[1,3-9,12,15],asus1,asus2,dgx1
+#SBATCH --mail-type=BEGIN,FAIL,END
+
+echo "Running on $(hostname):"
+
+echo "Activating Environment"
+module load Anaconda3
+source activate brainharmonix
+
+# Run
+echo "Run finetuning"
+export PYTHONPATH="$PWD"
+unset SLURM_PROCID
+
 # 检查参数
 if [ $# -ne 4 ]; then
     echo "用法: $0 <模型大小> <num_latent_tokens> <数据集> <随机种子>"
