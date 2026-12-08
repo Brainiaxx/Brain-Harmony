@@ -15,8 +15,7 @@ block average is the same cropped volume, just coarser. Embeddings are the
 files written by stage 0, one npz per subject.
 
 The penalty is chosen by five-fold cross-validation inside the training
-split. Seeds 42 and 173 are written next to seed 0 with the same
-site-and-diagnosis rule, using the people already listed in seed 0.
+split. The split is the existing file data_splits_seed<seed>.json.
 
 Run from the repo root:
 
@@ -38,7 +37,6 @@ from sklearn.preprocessing import StandardScaler
 N_ROIS = 400
 UPPER = np.triu_indices(N_ROIS, k=1)
 PENALTIES = np.logspace(-3, 1, 5)
-SEEDS = (0, 42, 173)
 # Matches the pad in ABIDE_T1_Dataset.load_t1, then the center crop to the
 # encoder input. 160/8, 192/8 and 160/8 are the block-average grid.
 T1_PAD = [(6, 9), (2, 4), (0, 22)]
@@ -179,47 +177,6 @@ def load_split(stage, samples, fmri_dir, t1_dir, embed_dir):
     return np.stack(features), np.array(labels), np.array(empty_rows), np.array(lengths)
 
 
-def cohort_rows(splits):
-    rows = []
-    seen = set()
-    for name in ("train", "val", "test"):
-        for item in splits[name]:
-            if item["id"] in seen:
-                continue
-            seen.add(item["id"])
-            rows.append(
-                {
-                    "id": item["id"],
-                    "label": item["label"],
-                    "site": item["id"].split("/")[0],
-                }
-            )
-    return rows
-
-
-def ensure_split(processed, seed):
-    """Use an existing split file, or write one with the seed-0 rule."""
-    path = processed / f"data_splits_seed{seed}.json"
-    if path.exists():
-        return path
-    base_path = processed / "data_splits_seed0.json"
-    if not base_path.exists():
-        raise FileNotFoundError(f"missing {base_path}; seed 0 is the cohort to re-split")
-    import importlib.util
-
-    spec = importlib.util.spec_from_file_location(
-        "prepare_abide_metadata",
-        Path(__file__).resolve().parent / "prepare_abide_metadata.py",
-    )
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    base = json.loads(base_path.read_text())
-    splits = module.stratified_split(cohort_rows(base), seed=seed)
-    path.write_text(json.dumps(splits, indent=2) + "\n")
-    print(f"wrote {path} from the seed-0 cohort")
-    return path
-
-
 def majority_accuracy(train_labels, labels):
     majority = np.bincount(train_labels).argmax()
     return float((labels == majority).mean())
@@ -324,7 +281,9 @@ def main():
     )
     args = parser.parse_args()
 
-    splits_path = args.splits or ensure_split(args.processed_dir, args.seed)
+    splits_path = args.splits or args.processed_dir / f"data_splits_seed{args.seed}.json"
+    if not splits_path.is_file():
+        raise FileNotFoundError(f"missing split file {splits_path}")
     with splits_path.open() as handle:
         splits = json.load(handle)
 
