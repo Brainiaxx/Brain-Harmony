@@ -1,0 +1,14 @@
+Running on desktop6.hpc.itu.dk:
+Saved splits to ./data/processed/data_splits_seed0.json
+Train size: 444
+Val size: 96
+Test size: 96
+Saved splits to ./data/processed/data_splits_seed42.json
+Train size: 444
+Val size: 96
+Test size: 96
+Saved splits to ./data/processed/data_splits_seed173.json
+Train size: 444
+Val size: 96
+Test size: 96
+Created TR.json at ./data/processed/TR.json
