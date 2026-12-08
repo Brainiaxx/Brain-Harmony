@@ -46,6 +46,10 @@ def main():
         
         out_path = os.path.join(PROCESSED_DIR, f"data_splits_seed{SEED}.json")
         with open(out_path, 'w') as f: json.dump(splits, f, indent=2)
+        print(f"Saved splits to {out_path}")
+        print(f"Train size: {len(train)}")
+        print(f"Val size: {len(val)}")
+        print(f"Test size: {len(test)}")
 
 if __name__ == "__main__":
     main()
