@@ -283,7 +283,7 @@ def main(args):
         root_dir = "experiments/stage0_embed/downstream_embed/AbideI"
         repo_root = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
         splits_file = os.path.join(
-            repo_root, f"data/abide_i/processed/data_splits_seed{args.split_seed}.json"
+            repo_root, f"data/processed/data_splits_seed{args.split_seed}.json"
         )
 
     dataset_train = GenerateEmbedDataset_downstream(
@@ -291,11 +291,11 @@ def main(args):
     )
 
     dataset_test = GenerateEmbedDataset_downstream(
-        root_dir=root_dir, splits_file=splits_file, split="val"
+        root_dir=root_dir, splits_file=splits_file, split="test"
     )
 
     dataset_val = GenerateEmbedDataset_downstream(
-        root_dir=root_dir, splits_file=splits_file, split="test"
+        root_dir=root_dir, splits_file=splits_file, split="val"
     )
 
     if True:
