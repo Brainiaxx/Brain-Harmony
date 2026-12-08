@@ -1,0 +1,1273 @@
+Running on cn18.hpc.itu.dk:
+Activating Environment
+Run finetuning
+Model size: base (b)
+Number of latent tokens: 128
+Dataset: AbideI
+Split seed: 0
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+/home/miejo/Brain-Harmony/modules/harmonizer/util/misc.py:265: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  self._scaler = torch.cuda.amp.GradScaler()
+Not using distributed mode
+[17:03:29.045249] job dir: /home/miejo/Brain-Harmony/modules/harmonizer/stage2_finetune
+[17:03:29.045485] Namespace(batch_size=16,
+epochs=50,
+accum_iter=1,
+model='vit_base_patch16',
+input_size=224,
+drop_path=0.1,
+clip_grad=None,
+weight_decay=0.05,
+lr=0.0005,
+blr=0.001,
+layer_decay=0.65,
+min_lr=1e-06,
+warmup_epochs=5,
+color_jitter=None,
+aa='rand-m9-mstd0.5-inc1',
+smoothing=0.1,
+reprob=0.25,
+remode='pixel',
+recount=1,
+resplit=False,
+mixup=0,
+cutmix=0,
+cutmix_minmax=None,
+mixup_prob=1.0,
+mixup_switch_prob=0.5,
+mixup_mode='batch',
+finetune='checkpoints/harmonizer/model.pth',
+global_pool=True,
+encoders_freeze=True,
+data_path='/datasets01/imagenet_full_size/061417/',
+nb_classes=2,
+output_dir='experiments/stage2_finetune/harmonizer_vitb_128',
+log_dir='experiments/stage2_finetune/harmonizer_vitb_128',
+device='cuda',
+seed=0,
+resume='',
+start_epoch=0,
+eval=False,
+dist_eval=True,
+num_workers=10,
+pin_mem=True,
+world_size=1,
+local_rank=-1,
+dist_on_itp=False,
+dist_url='env://',
+dataset_name='AbideI',
+split_seed='0',
+distributed=False)
+[17:03:29.167765] Sampler_train = <torch.utils.data.distributed.DistributedSampler object at 0x7f338bbb7740>
+[17:03:31.953081] Load pre-trained checkpoint from: checkpoints/harmonizer/model.pth
+[17:03:32.001347] _IncompatibleKeys(missing_keys=['head.weight', 'head.bias', 'fc_norm.weight', 'fc_norm.bias'], unexpected_keys=['dec_latent_token_positional_embedding', 'mask_token', 'decoder_pos_embed', 'norm.weight', 'norm.bias', 'decoder_embed.weight', 'decoder_embed.bias', 'decoder_blocks.0.norm1.weight', 'decoder_blocks.0.norm1.bias', 'decoder_blocks.0.attn.qkv.weight', 'decoder_blocks.0.attn.qkv.bias', 'decoder_blocks.0.attn.proj.weight', 'decoder_blocks.0.attn.proj.bias', 'decoder_blocks.0.norm2.weight', 'decoder_blocks.0.norm2.bias', 'decoder_blocks.0.mlp.fc1.weight', 'decoder_blocks.0.mlp.fc1.bias', 'decoder_blocks.0.mlp.fc2.weight', 'decoder_blocks.0.mlp.fc2.bias', 'decoder_blocks.1.norm1.weight', 'decoder_blocks.1.norm1.bias', 'decoder_blocks.1.attn.qkv.weight', 'decoder_blocks.1.attn.qkv.bias', 'decoder_blocks.1.attn.proj.weight', 'decoder_blocks.1.attn.proj.bias', 'decoder_blocks.1.norm2.weight', 'decoder_blocks.1.norm2.bias', 'decoder_blocks.1.mlp.fc1.weight', 'decoder_blocks.1.mlp.fc1.bias', 'decoder_blocks.1.mlp.fc2.weight', 'decoder_blocks.1.mlp.fc2.bias', 'decoder_blocks.2.norm1.weight', 'decoder_blocks.2.norm1.bias', 'decoder_blocks.2.attn.qkv.weight', 'decoder_blocks.2.attn.qkv.bias', 'decoder_blocks.2.attn.proj.weight', 'decoder_blocks.2.attn.proj.bias', 'decoder_blocks.2.norm2.weight', 'decoder_blocks.2.norm2.bias', 'decoder_blocks.2.mlp.fc1.weight', 'decoder_blocks.2.mlp.fc1.bias', 'decoder_blocks.2.mlp.fc2.weight', 'decoder_blocks.2.mlp.fc2.bias', 'decoder_blocks.3.norm1.weight', 'decoder_blocks.3.norm1.bias', 'decoder_blocks.3.attn.qkv.weight', 'decoder_blocks.3.attn.qkv.bias', 'decoder_blocks.3.attn.proj.weight', 'decoder_blocks.3.attn.proj.bias', 'decoder_blocks.3.norm2.weight', 'decoder_blocks.3.norm2.bias', 'decoder_blocks.3.mlp.fc1.weight', 'decoder_blocks.3.mlp.fc1.bias', 'decoder_blocks.3.mlp.fc2.weight', 'decoder_blocks.3.mlp.fc2.bias', 'decoder_blocks.4.norm1.weight', 'decoder_blocks.4.norm1.bias', 'decoder_blocks.4.attn.qkv.weight', 'decoder_blocks.4.attn.qkv.bias', 'decoder_blocks.4.attn.proj.weight', 'decoder_blocks.4.attn.proj.bias', 'decoder_blocks.4.norm2.weight', 'decoder_blocks.4.norm2.bias', 'decoder_blocks.4.mlp.fc1.weight', 'decoder_blocks.4.mlp.fc1.bias', 'decoder_blocks.4.mlp.fc2.weight', 'decoder_blocks.4.mlp.fc2.bias', 'decoder_blocks.5.norm1.weight', 'decoder_blocks.5.norm1.bias', 'decoder_blocks.5.attn.qkv.weight', 'decoder_blocks.5.attn.qkv.bias', 'decoder_blocks.5.attn.proj.weight', 'decoder_blocks.5.attn.proj.bias', 'decoder_blocks.5.norm2.weight', 'decoder_blocks.5.norm2.bias', 'decoder_blocks.5.mlp.fc1.weight', 'decoder_blocks.5.mlp.fc1.bias', 'decoder_blocks.5.mlp.fc2.weight', 'decoder_blocks.5.mlp.fc2.bias', 'decoder_blocks.6.norm1.weight', 'decoder_blocks.6.norm1.bias', 'decoder_blocks.6.attn.qkv.weight', 'decoder_blocks.6.attn.qkv.bias', 'decoder_blocks.6.attn.proj.weight', 'decoder_blocks.6.attn.proj.bias', 'decoder_blocks.6.norm2.weight', 'decoder_blocks.6.norm2.bias', 'decoder_blocks.6.mlp.fc1.weight', 'decoder_blocks.6.mlp.fc1.bias', 'decoder_blocks.6.mlp.fc2.weight', 'decoder_blocks.6.mlp.fc2.bias', 'decoder_blocks.7.norm1.weight', 'decoder_blocks.7.norm1.bias', 'decoder_blocks.7.attn.qkv.weight', 'decoder_blocks.7.attn.qkv.bias', 'decoder_blocks.7.attn.proj.weight', 'decoder_blocks.7.attn.proj.bias', 'decoder_blocks.7.norm2.weight', 'decoder_blocks.7.norm2.bias', 'decoder_blocks.7.mlp.fc1.weight', 'decoder_blocks.7.mlp.fc1.bias', 'decoder_blocks.7.mlp.fc2.weight', 'decoder_blocks.7.mlp.fc2.bias', 'decoder_norm.weight', 'decoder_norm.bias', 'decoder_pred.weight', 'decoder_pred.bias'])
+[17:03:32.519706] Training head only: head.weight, head.bias, fc_norm.weight, fc_norm.bias
+[17:03:32.520666] Model = VisionTransformer(
+  (pos_drop): Dropout(p=0.0, inplace=False)
+  (blocks): ModuleList(
+    (0): Block(
+      (norm1): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+      (attn): FlashAttention2(
+        (qkv): Linear(in_features=768, out_features=2304, bias=True)
+        (attn_drop): Dropout(p=0.0, inplace=False)
+        (proj): Linear(in_features=768, out_features=768, bias=True)
+        (proj_drop): Dropout(p=0.0, inplace=False)
+      )
+      (drop_path): Identity()
+      (norm2): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+      (mlp): MLP(
+        (fc1): Linear(in_features=768, out_features=3072, bias=True)
+        (act): GELU(approximate='none')
+        (fc2): Linear(in_features=3072, out_features=768, bias=True)
+        (drop): Dropout(p=0.0, inplace=False)
+      )
+    )
+    (1-11): 11 x Block(
+      (norm1): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+      (attn): FlashAttention2(
+        (qkv): Linear(in_features=768, out_features=2304, bias=True)
+        (attn_drop): Dropout(p=0.0, inplace=False)
+        (proj): Linear(in_features=768, out_features=768, bias=True)
+        (proj_drop): Dropout(p=0.0, inplace=False)
+      )
+      (drop_path): DropPath()
+      (norm2): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+      (mlp): MLP(
+        (fc1): Linear(in_features=768, out_features=3072, bias=True)
+        (act): GELU(approximate='none')
+        (fc2): Linear(in_features=3072, out_features=768, bias=True)
+        (drop): Dropout(p=0.0, inplace=False)
+      )
+    )
+  )
+  (head): Linear(in_features=768, out_features=2, bias=True)
+  (fc_norm): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+)
+[17:03:32.520681] number of params (M): 0.00
+[17:03:32.520691] base lr: 8.00e-03
+[17:03:32.520696] actual lr: 5.00e-04
+[17:03:32.520714] number of training samples: 444
+[17:03:32.520719] number of evaluation samples: 96
+[17:03:32.520722] accumulate grad iterations: 1
+[17:03:32.520726] effective batch size: 16
+[17:03:32.528405] criterion = LabelSmoothingCrossEntropy()
+[17:03:32.528441] Start training for 50 epochs
+[17:03:32.529817] log_dir: experiments/stage2_finetune/harmonizer_vitb_128
+/home/miejo/Brain-Harmony/modules/harmonizer/stage2_finetune/engine_finetune.py:60: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast():
+[17:03:45.029306] Epoch: [0]  [ 0/27]  eta: 0:05:37  lr: 0.000000  loss: 0.6932 (0.6932)  time: 12.4978  data: 7.5698  max mem: 3759
+[17:03:59.136473] Epoch: [0]  [20/27]  eta: 0:00:08  lr: 0.000074  loss: 0.6933 (0.6936)  time: 0.7053  data: 0.0001  max mem: 3767
+[17:04:03.256144] Epoch: [0]  [26/27]  eta: 0:00:01  lr: 0.000096  loss: 0.6935 (0.6940)  time: 0.6913  data: 0.0001  max mem: 3767
+[17:04:03.340398] Epoch: [0] Total time: 0:00:30 (1.1411 s / it)
+[17:04:03.340503] Averaged stats: lr: 0.000096  loss: 0.6935 (0.6940)
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:04:06.133674] Test:  [0/6]  eta: 0:00:16  loss: 0.6764 (0.6764)  acc1: 68.7500 (68.7500)  time: 2.7913  data: 1.6119  max mem: 3767
+[17:04:09.582239] Test:  [5/6]  eta: 0:00:01  loss: 0.6929 (0.6937)  acc1: 50.0000 (50.0000)  time: 1.0399  data: 0.2688  max mem: 3767
+[17:04:09.677508] Test: Total time: 0:00:06 (1.0560 s / it)
+[17:04:09.687053] * Acc@1 50.000 f1score 0.333 loss 0.694
+[17:04:09.687270] Accuracy of the network on the 96 val images: 50.0%  f1 0.333
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:04:12.517545] Test:  [0/6]  eta: 0:00:16  loss: 0.7013 (0.7013)  acc1: 43.7500 (43.7500)  time: 2.8284  data: 2.1105  max mem: 3767
+[17:04:16.086684] Test:  [5/6]  eta: 0:00:01  loss: 0.6958 (0.6948)  acc1: 50.0000 (51.0417)  time: 1.0661  data: 0.3519  max mem: 3767
+[17:04:16.164763] Test: Total time: 0:00:06 (1.0794 s / it)
+[17:04:16.169035] * Acc@1 51.042 f1score 0.338 loss 0.695
+[17:04:16.169268] Accuracy of the network on the 96 test images: 51.0%  f1 0.338
+[17:04:40.971763] Best F1: 0.333
+[17:04:41.116040] log_dir: experiments/stage2_finetune/harmonizer_vitb_128
+/home/miejo/Brain-Harmony/modules/harmonizer/stage2_finetune/engine_finetune.py:60: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast():
+[17:04:45.213835] Epoch: [1]  [ 0/27]  eta: 0:01:50  lr: 0.000100  loss: 0.6799 (0.6799)  time: 4.0967  data: 3.3548  max mem: 3767
+[17:04:59.177981] Epoch: [1]  [20/27]  eta: 0:00:06  lr: 0.000174  loss: 0.6946 (0.6946)  time: 0.6982  data: 0.0001  max mem: 3767
+[17:05:03.333816] Epoch: [1]  [26/27]  eta: 0:00:00  lr: 0.000196  loss: 0.6946 (0.6953)  time: 0.6964  data: 0.0001  max mem: 3767
+[17:05:03.446218] Epoch: [1] Total time: 0:00:22 (0.8270 s / it)
+[17:05:03.446414] Averaged stats: lr: 0.000196  loss: 0.6946 (0.6953)
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:05:05.577257] Test:  [0/6]  eta: 0:00:12  loss: 0.6758 (0.6758)  acc1: 68.7500 (68.7500)  time: 2.1276  data: 1.4322  max mem: 3767
+[17:05:09.051786] Test:  [5/6]  eta: 0:00:00  loss: 0.6900 (0.6930)  acc1: 50.0000 (53.1250)  time: 0.9336  data: 0.2388  max mem: 3767
+[17:05:09.142291] Test: Total time: 0:00:05 (0.9489 s / it)
+[17:05:09.148452] * Acc@1 53.125 f1score 0.477 loss 0.693
+[17:05:09.148739] Accuracy of the network on the 96 val images: 53.1%  f1 0.477
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:05:11.589207] Test:  [0/6]  eta: 0:00:14  loss: 0.7065 (0.7065)  acc1: 43.7500 (43.7500)  time: 2.4388  data: 1.7247  max mem: 3767
+[17:05:15.181304] Test:  [5/6]  eta: 0:00:01  loss: 0.6996 (0.6991)  acc1: 43.7500 (51.0417)  time: 1.0050  data: 0.2876  max mem: 3767
+[17:05:15.280526] Test: Total time: 0:00:06 (1.0218 s / it)
+[17:05:15.282894] * Acc@1 51.042 f1score 0.453 loss 0.699
+[17:05:15.283070] Accuracy of the network on the 96 test images: 51.0%  f1 0.453
+[17:05:39.930231] Best F1: 0.477
+[17:05:40.170402] log_dir: experiments/stage2_finetune/harmonizer_vitb_128
+/home/miejo/Brain-Harmony/modules/harmonizer/stage2_finetune/engine_finetune.py:60: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast():
+[17:05:44.031543] Epoch: [2]  [ 0/27]  eta: 0:01:44  lr: 0.000200  loss: 0.6824 (0.6824)  time: 3.8602  data: 3.1201  max mem: 3767
+[17:05:58.048137] Epoch: [2]  [20/27]  eta: 0:00:05  lr: 0.000274  loss: 0.6997 (0.6946)  time: 0.7008  data: 0.0001  max mem: 3767
+[17:06:02.218636] Epoch: [2]  [26/27]  eta: 0:00:00  lr: 0.000296  loss: 0.6930 (0.6965)  time: 0.6989  data: 0.0001  max mem: 3767
+[17:06:02.350726] Epoch: [2] Total time: 0:00:22 (0.8215 s / it)
+[17:06:02.350846] Averaged stats: lr: 0.000296  loss: 0.6930 (0.6965)
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:06:05.082032] Test:  [0/6]  eta: 0:00:16  loss: 0.7106 (0.7106)  acc1: 50.0000 (50.0000)  time: 2.7289  data: 2.0052  max mem: 3767
+[17:06:08.566492] Test:  [5/6]  eta: 0:00:01  loss: 0.6964 (0.6940)  acc1: 50.0000 (52.0833)  time: 1.0355  data: 0.3343  max mem: 3767
+[17:06:08.669509] Test: Total time: 0:00:06 (1.0528 s / it)
+[17:06:08.674718] * Acc@1 52.083 f1score 0.461 loss 0.694
+[17:06:08.674952] Accuracy of the network on the 96 val images: 52.1%  f1 0.461
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:06:10.599813] Test:  [0/6]  eta: 0:00:11  loss: 0.6998 (0.6998)  acc1: 50.0000 (50.0000)  time: 1.9230  data: 1.2552  max mem: 3767
+[17:06:14.204703] Test:  [5/6]  eta: 0:00:00  loss: 0.7002 (0.7044)  acc1: 43.7500 (44.7917)  time: 0.9212  data: 0.2093  max mem: 3767
+[17:06:14.304682] Test: Total time: 0:00:05 (0.9381 s / it)
+[17:06:14.310085] * Acc@1 44.792 f1score 0.374 loss 0.704
+[17:06:14.310337] Accuracy of the network on the 96 test images: 44.8%  f1 0.374
+[17:06:19.847974] Best F1: 0.477
+[17:06:19.981039] log_dir: experiments/stage2_finetune/harmonizer_vitb_128
+/home/miejo/Brain-Harmony/modules/harmonizer/stage2_finetune/engine_finetune.py:60: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast():
+[17:06:22.611831] Epoch: [3]  [ 0/27]  eta: 0:01:10  lr: 0.000300  loss: 0.7081 (0.7081)  time: 2.6290  data: 1.8207  max mem: 3767
+[17:06:36.780877] Epoch: [3]  [20/27]  eta: 0:00:05  lr: 0.000374  loss: 0.6883 (0.6919)  time: 0.7084  data: 0.0001  max mem: 3767
+[17:06:40.971941] Epoch: [3]  [26/27]  eta: 0:00:00  lr: 0.000396  loss: 0.6965 (0.6937)  time: 0.7027  data: 0.0001  max mem: 3767
+[17:06:41.052299] Epoch: [3] Total time: 0:00:21 (0.7804 s / it)
+[17:06:41.052425] Averaged stats: lr: 0.000396  loss: 0.6965 (0.6937)
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:06:43.605089] Test:  [0/6]  eta: 0:00:15  loss: 0.7555 (0.7555)  acc1: 31.2500 (31.2500)  time: 2.5503  data: 1.8248  max mem: 3767
+[17:06:47.109560] Test:  [5/6]  eta: 0:00:01  loss: 0.7023 (0.7022)  acc1: 50.0000 (50.0000)  time: 1.0090  data: 0.3043  max mem: 3767
+[17:06:47.191742] Test: Total time: 0:00:06 (1.0229 s / it)
+[17:06:47.195552] * Acc@1 50.000 f1score 0.333 loss 0.702
+[17:06:47.195762] Accuracy of the network on the 96 val images: 50.0%  f1 0.333
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:06:49.559570] Test:  [0/6]  eta: 0:00:14  loss: 0.6997 (0.6997)  acc1: 56.2500 (56.2500)  time: 2.3622  data: 1.6438  max mem: 3767
+[17:06:53.179111] Test:  [5/6]  eta: 0:00:00  loss: 0.7170 (0.7159)  acc1: 50.0000 (50.0000)  time: 0.9968  data: 0.2741  max mem: 3767
+[17:06:53.271756] Test: Total time: 0:00:06 (1.0125 s / it)
+[17:06:53.274331] * Acc@1 50.000 f1score 0.351 loss 0.716
+[17:06:53.274536] Accuracy of the network on the 96 test images: 50.0%  f1 0.351
+[17:07:04.273172] Best F1: 0.477
+[17:07:04.463362] log_dir: experiments/stage2_finetune/harmonizer_vitb_128
+/home/miejo/Brain-Harmony/modules/harmonizer/stage2_finetune/engine_finetune.py:60: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast():
+[17:07:09.203984] Epoch: [4]  [ 0/27]  eta: 0:02:07  lr: 0.000400  loss: 0.7377 (0.7377)  time: 4.7395  data: 3.9874  max mem: 3767
+[17:07:23.476760] Epoch: [4]  [20/27]  eta: 0:00:06  lr: 0.000474  loss: 0.6899 (0.6898)  time: 0.7136  data: 0.0001  max mem: 3767
+[17:07:27.673953] Epoch: [4]  [26/27]  eta: 0:00:00  lr: 0.000496  loss: 0.6955 (0.6911)  time: 0.7041  data: 0.0001  max mem: 3767
+[17:07:27.768843] Epoch: [4] Total time: 0:00:23 (0.8632 s / it)
+[17:07:27.768933] Averaged stats: lr: 0.000496  loss: 0.6955 (0.6911)
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:07:29.991288] Test:  [0/6]  eta: 0:00:13  loss: 0.7560 (0.7560)  acc1: 43.7500 (43.7500)  time: 2.2208  data: 1.5220  max mem: 3767
+[17:07:33.505773] Test:  [5/6]  eta: 0:00:00  loss: 0.6996 (0.7017)  acc1: 43.7500 (51.0417)  time: 0.9558  data: 0.2538  max mem: 3767
+[17:07:33.586170] Test: Total time: 0:00:05 (0.9694 s / it)
+[17:07:33.590752] * Acc@1 51.042 f1score 0.401 loss 0.702
+[17:07:33.590988] Accuracy of the network on the 96 val images: 51.0%  f1 0.401
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:07:36.097465] Test:  [0/6]  eta: 0:00:15  loss: 0.7038 (0.7038)  acc1: 50.0000 (50.0000)  time: 2.5046  data: 1.7860  max mem: 3767
+[17:07:39.720832] Test:  [5/6]  eta: 0:00:01  loss: 0.7132 (0.7163)  acc1: 50.0000 (48.9583)  time: 1.0212  data: 0.2978  max mem: 3767
+[17:07:39.810937] Test: Total time: 0:00:06 (1.0364 s / it)
+[17:07:39.814719] * Acc@1 48.958 f1score 0.346 loss 0.716
+[17:07:39.814958] Accuracy of the network on the 96 test images: 49.0%  f1 0.346
+[17:07:44.874774] Best F1: 0.477
+[17:07:45.304649] log_dir: experiments/stage2_finetune/harmonizer_vitb_128
+/home/miejo/Brain-Harmony/modules/harmonizer/stage2_finetune/engine_finetune.py:60: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast():
+[17:07:49.698785] Epoch: [5]  [ 0/27]  eta: 0:01:58  lr: 0.000500  loss: 0.7279 (0.7279)  time: 4.3930  data: 3.6501  max mem: 3767
+[17:08:03.837546] Epoch: [5]  [20/27]  eta: 0:00:06  lr: 0.000500  loss: 0.6994 (0.6909)  time: 0.7069  data: 0.0001  max mem: 3767
+[17:08:08.040163] Epoch: [5]  [26/27]  eta: 0:00:00  lr: 0.000499  loss: 0.6960 (0.6918)  time: 0.7046  data: 0.0001  max mem: 3767
+[17:08:08.130283] Epoch: [5] Total time: 0:00:22 (0.8454 s / it)
+[17:08:08.130373] Averaged stats: lr: 0.000499  loss: 0.6960 (0.6918)
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:08:10.187136] Test:  [0/6]  eta: 0:00:12  loss: 0.7756 (0.7756)  acc1: 37.5000 (37.5000)  time: 2.0549  data: 1.3493  max mem: 3767
+[17:08:13.710443] Test:  [5/6]  eta: 0:00:00  loss: 0.6998 (0.7057)  acc1: 43.7500 (51.0417)  time: 0.9296  data: 0.2251  max mem: 3767
+[17:08:13.811058] Test: Total time: 0:00:05 (0.9466 s / it)
+[17:08:13.814126] * Acc@1 51.042 f1score 0.388 loss 0.706
+[17:08:13.814334] Accuracy of the network on the 96 val images: 51.0%  f1 0.388
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:08:15.755454] Test:  [0/6]  eta: 0:00:11  loss: 0.7056 (0.7056)  acc1: 50.0000 (50.0000)  time: 1.9394  data: 1.2651  max mem: 3767
+[17:08:19.406952] Test:  [5/6]  eta: 0:00:00  loss: 0.7172 (0.7196)  acc1: 50.0000 (48.9583)  time: 0.9317  data: 0.2136  max mem: 3767
+[17:08:19.492271] Test: Total time: 0:00:05 (0.9461 s / it)
+[17:08:19.495472] * Acc@1 48.958 f1score 0.346 loss 0.720
+[17:08:19.495701] Accuracy of the network on the 96 test images: 49.0%  f1 0.346
+[17:08:24.837126] Best F1: 0.477
+[17:08:25.338694] log_dir: experiments/stage2_finetune/harmonizer_vitb_128
+/home/miejo/Brain-Harmony/modules/harmonizer/stage2_finetune/engine_finetune.py:60: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast():
+[17:08:29.115485] Epoch: [6]  [ 0/27]  eta: 0:01:41  lr: 0.000499  loss: 0.7317 (0.7317)  time: 3.7755  data: 3.0044  max mem: 3767
+[17:08:43.304165] Epoch: [6]  [20/27]  eta: 0:00:05  lr: 0.000498  loss: 0.6940 (0.6870)  time: 0.7094  data: 0.0001  max mem: 3767
+[17:08:47.519280] Epoch: [6]  [26/27]  eta: 0:00:00  lr: 0.000498  loss: 0.6933 (0.6881)  time: 0.7069  data: 0.0001  max mem: 3767
+[17:08:47.613175] Epoch: [6] Total time: 0:00:22 (0.8250 s / it)
+[17:08:47.613321] Averaged stats: lr: 0.000498  loss: 0.6933 (0.6881)
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:08:49.610192] Test:  [0/6]  eta: 0:00:11  loss: 0.7829 (0.7829)  acc1: 43.7500 (43.7500)  time: 1.9939  data: 1.2890  max mem: 3767
+[17:08:53.140115] Test:  [5/6]  eta: 0:00:00  loss: 0.6980 (0.7069)  acc1: 43.7500 (48.9583)  time: 0.9205  data: 0.2150  max mem: 3767
+[17:08:53.217110] Test: Total time: 0:00:05 (0.9336 s / it)
+[17:08:53.219119] * Acc@1 48.958 f1score 0.401 loss 0.707
+[17:08:53.219276] Accuracy of the network on the 96 val images: 49.0%  f1 0.401
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:08:56.052545] Test:  [0/6]  eta: 0:00:16  loss: 0.7064 (0.7064)  acc1: 50.0000 (50.0000)  time: 2.8319  data: 2.1135  max mem: 3767
+[17:08:59.693044] Test:  [5/6]  eta: 0:00:01  loss: 0.7181 (0.7195)  acc1: 50.0000 (50.0000)  time: 1.0786  data: 0.3524  max mem: 3767
+[17:08:59.799637] Test: Total time: 0:00:06 (1.0966 s / it)
+[17:08:59.806437] * Acc@1 50.000 f1score 0.382 loss 0.719
+[17:08:59.806825] Accuracy of the network on the 96 test images: 50.0%  f1 0.382
+[17:09:05.155893] Best F1: 0.477
+[17:09:05.505919] log_dir: experiments/stage2_finetune/harmonizer_vitb_128
+/home/miejo/Brain-Harmony/modules/harmonizer/stage2_finetune/engine_finetune.py:60: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast():
+[17:09:08.156099] Epoch: [7]  [ 0/27]  eta: 0:01:11  lr: 0.000498  loss: 0.7275 (0.7275)  time: 2.6490  data: 1.8244  max mem: 3767
+[17:09:23.068950] Epoch: [7]  [20/27]  eta: 0:00:05  lr: 0.000495  loss: 0.6887 (0.6837)  time: 0.7456  data: 0.0346  max mem: 3767
+[17:09:27.294272] Epoch: [7]  [26/27]  eta: 0:00:00  lr: 0.000495  loss: 0.6900 (0.6851)  time: 0.7085  data: 0.0001  max mem: 3767
+[17:09:27.387584] Epoch: [7] Total time: 0:00:21 (0.8104 s / it)
+[17:09:27.387679] Averaged stats: lr: 0.000495  loss: 0.6900 (0.6851)
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:09:29.825005] Test:  [0/6]  eta: 0:00:14  loss: 0.7899 (0.7899)  acc1: 43.7500 (43.7500)  time: 2.4356  data: 1.6874  max mem: 3767
+[17:09:33.356719] Test:  [5/6]  eta: 0:00:00  loss: 0.6976 (0.7083)  acc1: 43.7500 (48.9583)  time: 0.9944  data: 0.2814  max mem: 3767
+[17:09:33.464416] Test: Total time: 0:00:06 (1.0126 s / it)
+[17:09:33.469796] * Acc@1 48.958 f1score 0.401 loss 0.708
+[17:09:33.470012] Accuracy of the network on the 96 val images: 49.0%  f1 0.401
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:09:36.215688] Test:  [0/6]  eta: 0:00:16  loss: 0.7075 (0.7075)  acc1: 50.0000 (50.0000)  time: 2.7440  data: 2.0157  max mem: 3767
+[17:09:39.857817] Test:  [5/6]  eta: 0:00:01  loss: 0.7199 (0.7201)  acc1: 50.0000 (50.0000)  time: 1.0643  data: 0.3361  max mem: 3767
+[17:09:39.939307] Test: Total time: 0:00:06 (1.0780 s / it)
+[17:09:39.942605] * Acc@1 50.000 f1score 0.395 loss 0.720
+[17:09:39.942838] Accuracy of the network on the 96 test images: 50.0%  f1 0.395
+[17:09:49.102642] Best F1: 0.477
+[17:09:49.355985] log_dir: experiments/stage2_finetune/harmonizer_vitb_128
+/home/miejo/Brain-Harmony/modules/harmonizer/stage2_finetune/engine_finetune.py:60: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast():
+[17:09:54.051785] Epoch: [8]  [ 0/27]  eta: 0:02:06  lr: 0.000495  loss: 0.7253 (0.7253)  time: 4.6949  data: 3.9502  max mem: 3767
+[17:10:08.259570] Epoch: [8]  [20/27]  eta: 0:00:06  lr: 0.000492  loss: 0.6843 (0.6812)  time: 0.7103  data: 0.0001  max mem: 3767
+[17:10:12.479243] Epoch: [8]  [26/27]  eta: 0:00:00  lr: 0.000491  loss: 0.6849 (0.6827)  time: 0.7079  data: 0.0001  max mem: 3767
+[17:10:12.589044] Epoch: [8] Total time: 0:00:23 (0.8605 s / it)
+[17:10:12.589229] Averaged stats: lr: 0.000491  loss: 0.6849 (0.6827)
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:10:15.397627] Test:  [0/6]  eta: 0:00:16  loss: 0.7957 (0.7957)  acc1: 43.7500 (43.7500)  time: 2.8050  data: 2.0586  max mem: 3767
+[17:10:18.927044] Test:  [5/6]  eta: 0:00:01  loss: 0.6971 (0.7095)  acc1: 43.7500 (48.9583)  time: 1.0556  data: 0.3433  max mem: 3767
+[17:10:19.021063] Test: Total time: 0:00:06 (1.0715 s / it)
+[17:10:19.023656] * Acc@1 48.958 f1score 0.401 loss 0.710
+[17:10:19.023812] Accuracy of the network on the 96 val images: 49.0%  f1 0.401
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:10:20.954849] Test:  [0/6]  eta: 0:00:11  loss: 0.7079 (0.7079)  acc1: 50.0000 (50.0000)  time: 1.9297  data: 1.2540  max mem: 3767
+[17:10:24.597490] Test:  [5/6]  eta: 0:00:00  loss: 0.7178 (0.7203)  acc1: 50.0000 (50.0000)  time: 0.9286  data: 0.2091  max mem: 3767
+[17:10:24.673133] Test: Total time: 0:00:05 (0.9415 s / it)
+[17:10:24.677018] * Acc@1 50.000 f1score 0.395 loss 0.720
+[17:10:24.677223] Accuracy of the network on the 96 test images: 50.0%  f1 0.395
+[17:10:31.987374] Best F1: 0.477
+[17:10:32.357715] log_dir: experiments/stage2_finetune/harmonizer_vitb_128
+/home/miejo/Brain-Harmony/modules/harmonizer/stage2_finetune/engine_finetune.py:60: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast():
+[17:10:36.823744] Epoch: [9]  [ 0/27]  eta: 0:02:00  lr: 0.000490  loss: 0.7232 (0.7232)  time: 4.4649  data: 3.7179  max mem: 3767
+[17:10:51.029959] Epoch: [9]  [20/27]  eta: 0:00:06  lr: 0.000486  loss: 0.6804 (0.6790)  time: 0.7103  data: 0.0001  max mem: 3767
+[17:10:55.252653] Epoch: [9]  [26/27]  eta: 0:00:00  lr: 0.000485  loss: 0.6825 (0.6805)  time: 0.7081  data: 0.0001  max mem: 3767
+[17:10:55.335339] Epoch: [9] Total time: 0:00:22 (0.8510 s / it)
+[17:10:55.335467] Averaged stats: lr: 0.000485  loss: 0.6825 (0.6805)
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:10:57.292522] Test:  [0/6]  eta: 0:00:11  loss: 0.8000 (0.8000)  acc1: 43.7500 (43.7500)  time: 1.9549  data: 1.2491  max mem: 3767
+[17:11:00.826660] Test:  [5/6]  eta: 0:00:00  loss: 0.6969 (0.7105)  acc1: 43.7500 (48.9583)  time: 0.9147  data: 0.2083  max mem: 3767
+[17:11:00.921661] Test: Total time: 0:00:05 (0.9308 s / it)
+[17:11:00.924917] * Acc@1 48.958 f1score 0.401 loss 0.711
+[17:11:00.925122] Accuracy of the network on the 96 val images: 49.0%  f1 0.401
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:11:03.256516] Test:  [0/6]  eta: 0:00:13  loss: 0.7081 (0.7081)  acc1: 50.0000 (50.0000)  time: 2.3299  data: 1.6547  max mem: 3767
+[17:11:06.901995] Test:  [5/6]  eta: 0:00:00  loss: 0.7186 (0.7205)  acc1: 50.0000 (51.0417)  time: 0.9958  data: 0.2759  max mem: 3767
+[17:11:06.985743] Test: Total time: 0:00:06 (1.0099 s / it)
+[17:11:06.990069] * Acc@1 51.042 f1score 0.414 loss 0.720
+[17:11:06.990293] Accuracy of the network on the 96 test images: 51.0%  f1 0.414
+[17:11:14.668244] Best F1: 0.477
+[17:11:14.806449] log_dir: experiments/stage2_finetune/harmonizer_vitb_128
+/home/miejo/Brain-Harmony/modules/harmonizer/stage2_finetune/engine_finetune.py:60: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast():
+[17:11:19.641035] Epoch: [10]  [ 0/27]  eta: 0:02:10  lr: 0.000485  loss: 0.7214 (0.7214)  time: 4.8335  data: 4.0667  max mem: 3767
+[17:11:33.858905] Epoch: [10]  [20/27]  eta: 0:00:06  lr: 0.000480  loss: 0.6771 (0.6770)  time: 0.7109  data: 0.0001  max mem: 3767
+[17:11:38.085234] Epoch: [10]  [26/27]  eta: 0:00:00  lr: 0.000479  loss: 0.6814 (0.6785)  time: 0.7084  data: 0.0001  max mem: 3767
+[17:11:38.171300] Epoch: [10] Total time: 0:00:23 (0.8654 s / it)
+[17:11:38.171428] Averaged stats: lr: 0.000479  loss: 0.6814 (0.6785)
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:11:40.918016] Test:  [0/6]  eta: 0:00:16  loss: 0.8034 (0.8034)  acc1: 43.7500 (43.7500)  time: 2.7442  data: 1.9807  max mem: 3767
+[17:11:44.451951] Test:  [5/6]  eta: 0:00:01  loss: 0.6986 (0.7113)  acc1: 43.7500 (48.9583)  time: 1.0463  data: 0.3303  max mem: 3767
+[17:11:44.531651] Test: Total time: 0:00:06 (1.0597 s / it)
+[17:11:44.535776] * Acc@1 48.958 f1score 0.411 loss 0.711
+[17:11:44.536048] Accuracy of the network on the 96 val images: 49.0%  f1 0.411
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:11:47.373591] Test:  [0/6]  eta: 0:00:17  loss: 0.7080 (0.7080)  acc1: 50.0000 (50.0000)  time: 2.8358  data: 2.1139  max mem: 3767
+[17:11:51.018009] Test:  [5/6]  eta: 0:00:01  loss: 0.7193 (0.7205)  acc1: 50.0000 (50.0000)  time: 1.0799  data: 0.3525  max mem: 3767
+[17:11:51.110057] Test: Total time: 0:00:06 (1.0955 s / it)
+[17:11:51.112522] * Acc@1 50.000 f1score 0.407 loss 0.720
+[17:11:51.112717] Accuracy of the network on the 96 test images: 50.0%  f1 0.407
+[17:11:55.831939] Best F1: 0.477
+[17:11:56.171278] log_dir: experiments/stage2_finetune/harmonizer_vitb_128
+/home/miejo/Brain-Harmony/modules/harmonizer/stage2_finetune/engine_finetune.py:60: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast():
+[17:12:00.932415] Epoch: [11]  [ 0/27]  eta: 0:02:08  lr: 0.000478  loss: 0.7197 (0.7197)  time: 4.7601  data: 4.0023  max mem: 3767
+[17:12:15.140598] Epoch: [11]  [20/27]  eta: 0:00:06  lr: 0.000473  loss: 0.6741 (0.6752)  time: 0.7104  data: 0.0001  max mem: 3767
+[17:12:19.362308] Epoch: [11]  [26/27]  eta: 0:00:00  lr: 0.000471  loss: 0.6787 (0.6767)  time: 0.7079  data: 0.0001  max mem: 3767
+[17:12:19.478688] Epoch: [11] Total time: 0:00:23 (0.8632 s / it)
+[17:12:19.478777] Averaged stats: lr: 0.000471  loss: 0.6787 (0.6767)
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:12:22.053689] Test:  [0/6]  eta: 0:00:15  loss: 0.8061 (0.8061)  acc1: 50.0000 (50.0000)  time: 2.5732  data: 1.8113  max mem: 3767
+[17:12:25.589271] Test:  [5/6]  eta: 0:00:01  loss: 0.7001 (0.7120)  acc1: 50.0000 (51.0417)  time: 1.0180  data: 0.3020  max mem: 3767
+[17:12:25.688136] Test: Total time: 0:00:06 (1.0347 s / it)
+[17:12:25.690377] * Acc@1 51.042 f1score 0.453 loss 0.712
+[17:12:25.690557] Accuracy of the network on the 96 val images: 51.0%  f1 0.453
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:12:27.547953] Test:  [0/6]  eta: 0:00:11  loss: 0.7078 (0.7078)  acc1: 50.0000 (50.0000)  time: 1.8552  data: 1.1739  max mem: 3767
+[17:12:31.197039] Test:  [5/6]  eta: 0:00:00  loss: 0.7202 (0.7204)  acc1: 50.0000 (51.0417)  time: 0.9173  data: 0.1958  max mem: 3767
+[17:12:31.305101] Test: Total time: 0:00:05 (0.9356 s / it)
+[17:12:31.311339] * Acc@1 51.042 f1score 0.435 loss 0.720
+[17:12:31.311679] Accuracy of the network on the 96 test images: 51.0%  f1 0.435
+[17:12:37.930522] Best F1: 0.477
+[17:12:38.253908] log_dir: experiments/stage2_finetune/harmonizer_vitb_128
+/home/miejo/Brain-Harmony/modules/harmonizer/stage2_finetune/engine_finetune.py:60: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast():
+[17:12:43.253788] Epoch: [12]  [ 0/27]  eta: 0:02:14  lr: 0.000471  loss: 0.7181 (0.7181)  time: 4.9990  data: 4.2322  max mem: 3767
+[17:12:57.478238] Epoch: [12]  [20/27]  eta: 0:00:06  lr: 0.000464  loss: 0.6715 (0.6734)  time: 0.7112  data: 0.0001  max mem: 3767
+[17:13:01.709220] Epoch: [12]  [26/27]  eta: 0:00:00  lr: 0.000462  loss: 0.6763 (0.6749)  time: 0.7093  data: 0.0002  max mem: 3767
+[17:13:01.819829] Epoch: [12] Total time: 0:00:23 (0.8728 s / it)
+[17:13:01.819964] Averaged stats: lr: 0.000462  loss: 0.6763 (0.6749)
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:13:04.486299] Test:  [0/6]  eta: 0:00:15  loss: 0.8079 (0.8079)  acc1: 43.7500 (43.7500)  time: 2.6640  data: 1.9200  max mem: 3767
+[17:13:08.020805] Test:  [5/6]  eta: 0:00:01  loss: 0.7017 (0.7124)  acc1: 43.7500 (51.0417)  time: 1.0330  data: 0.3201  max mem: 3767
+[17:13:08.096029] Test: Total time: 0:00:06 (1.0457 s / it)
+[17:13:08.098069] * Acc@1 51.042 f1score 0.461 loss 0.712
+[17:13:08.098234] Accuracy of the network on the 96 val images: 51.0%  f1 0.461
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:13:10.045774] Test:  [0/6]  eta: 0:00:11  loss: 0.7074 (0.7074)  acc1: 56.2500 (56.2500)  time: 1.9455  data: 1.2667  max mem: 3767
+[17:13:13.820504] Test:  [5/6]  eta: 0:00:00  loss: 0.7210 (0.7202)  acc1: 56.2500 (52.0833)  time: 0.9533  data: 0.2320  max mem: 3767
+[17:13:13.909989] Test: Total time: 0:00:05 (0.9685 s / it)
+[17:13:13.912277] * Acc@1 52.083 f1score 0.452 loss 0.720
+[17:13:13.912474] Accuracy of the network on the 96 test images: 52.1%  f1 0.452
+[17:13:24.274881] Best F1: 0.477
+[17:13:24.820135] log_dir: experiments/stage2_finetune/harmonizer_vitb_128
+/home/miejo/Brain-Harmony/modules/harmonizer/stage2_finetune/engine_finetune.py:60: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast():
+[17:13:27.495500] Epoch: [13]  [ 0/27]  eta: 0:01:12  lr: 0.000462  loss: 0.7164 (0.7164)  time: 2.6743  data: 1.9221  max mem: 3767
+[17:13:42.300663] Epoch: [13]  [20/27]  eta: 0:00:05  lr: 0.000455  loss: 0.6692 (0.6718)  time: 0.7402  data: 0.0292  max mem: 3767
+[17:13:46.527438] Epoch: [13]  [26/27]  eta: 0:00:00  lr: 0.000453  loss: 0.6741 (0.6733)  time: 0.7087  data: 0.0001  max mem: 3767
+[17:13:46.613503] Epoch: [13] Total time: 0:00:21 (0.8072 s / it)
+[17:13:46.613646] Averaged stats: lr: 0.000453  loss: 0.6741 (0.6733)
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:13:49.181909] Test:  [0/6]  eta: 0:00:15  loss: 0.8092 (0.8092)  acc1: 43.7500 (43.7500)  time: 2.5655  data: 1.8168  max mem: 3767
+[17:13:52.715328] Test:  [5/6]  eta: 0:00:01  loss: 0.7032 (0.7128)  acc1: 43.7500 (51.0417)  time: 1.0164  data: 0.3029  max mem: 3767
+[17:13:52.792244] Test: Total time: 0:00:06 (1.0294 s / it)
+[17:13:52.794340] * Acc@1 51.042 f1score 0.468 loss 0.713
+[17:13:52.794540] Accuracy of the network on the 96 val images: 51.0%  f1 0.468
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:13:55.634247] Test:  [0/6]  eta: 0:00:17  loss: 0.7068 (0.7068)  acc1: 56.2500 (56.2500)  time: 2.8384  data: 2.1030  max mem: 3767
+[17:13:59.281556] Test:  [5/6]  eta: 0:00:01  loss: 0.7217 (0.7198)  acc1: 56.2500 (52.0833)  time: 1.0808  data: 0.3507  max mem: 3767
+[17:13:59.367081] Test: Total time: 0:00:06 (1.0953 s / it)
+[17:13:59.369386] * Acc@1 52.083 f1score 0.452 loss 0.720
+[17:13:59.369717] Accuracy of the network on the 96 test images: 52.1%  f1 0.452
+[17:14:05.074754] Best F1: 0.477
+[17:14:05.314902] log_dir: experiments/stage2_finetune/harmonizer_vitb_128
+/home/miejo/Brain-Harmony/modules/harmonizer/stage2_finetune/engine_finetune.py:60: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast():
+[17:14:08.311267] Epoch: [14]  [ 0/27]  eta: 0:01:20  lr: 0.000452  loss: 0.7148 (0.7148)  time: 2.9955  data: 2.1928  max mem: 3767
+[17:14:22.900202] Epoch: [14]  [20/27]  eta: 0:00:05  lr: 0.000444  loss: 0.6671 (0.6702)  time: 0.7294  data: 0.0188  max mem: 3767
+[17:14:27.124063] Epoch: [14]  [26/27]  eta: 0:00:00  lr: 0.000442  loss: 0.6720 (0.6717)  time: 0.7081  data: 0.0001  max mem: 3767
+[17:14:27.240994] Epoch: [14] Total time: 0:00:21 (0.8121 s / it)
+[17:14:27.241121] Averaged stats: lr: 0.000442  loss: 0.6720 (0.6717)
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:14:29.675378] Test:  [0/6]  eta: 0:00:14  loss: 0.8098 (0.8098)  acc1: 43.7500 (43.7500)  time: 2.4318  data: 1.6945  max mem: 3767
+[17:14:33.213562] Test:  [5/6]  eta: 0:00:00  loss: 0.7045 (0.7130)  acc1: 43.7500 (52.0833)  time: 0.9949  data: 0.2826  max mem: 3767
+[17:14:33.302582] Test: Total time: 0:00:06 (1.0099 s / it)
+[17:14:33.308507] * Acc@1 52.083 f1score 0.483 loss 0.713
+[17:14:33.308753] Accuracy of the network on the 96 val images: 52.1%  f1 0.483
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:14:35.408622] Test:  [0/6]  eta: 0:00:12  loss: 0.7061 (0.7061)  acc1: 56.2500 (56.2500)  time: 2.0982  data: 1.4236  max mem: 3767
+[17:14:39.061339] Test:  [5/6]  eta: 0:00:00  loss: 0.7223 (0.7194)  acc1: 56.2500 (52.0833)  time: 0.9584  data: 0.2374  max mem: 3767
+[17:14:39.140574] Test: Total time: 0:00:05 (0.9718 s / it)
+[17:14:39.142801] * Acc@1 52.083 f1score 0.461 loss 0.719
+[17:14:39.142960] Accuracy of the network on the 96 test images: 52.1%  f1 0.461
+[17:15:00.488377] Best F1: 0.483
+[17:15:02.255964] log_dir: experiments/stage2_finetune/harmonizer_vitb_128
+/home/miejo/Brain-Harmony/modules/harmonizer/stage2_finetune/engine_finetune.py:60: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast():
+[17:15:06.353407] Epoch: [15]  [ 0/27]  eta: 0:01:50  lr: 0.000442  loss: 0.7132 (0.7132)  time: 4.0966  data: 3.3369  max mem: 3767
+[17:15:20.508574] Epoch: [15]  [20/27]  eta: 0:00:06  lr: 0.000433  loss: 0.6652 (0.6688)  time: 0.7077  data: 0.0001  max mem: 3767
+[17:15:24.721747] Epoch: [15]  [26/27]  eta: 0:00:00  lr: 0.000430  loss: 0.6703 (0.6702)  time: 0.7058  data: 0.0001  max mem: 3767
+[17:15:24.801668] Epoch: [15] Total time: 0:00:22 (0.8350 s / it)
+[17:15:24.801759] Averaged stats: lr: 0.000430  loss: 0.6703 (0.6702)
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:15:27.432112] Test:  [0/6]  eta: 0:00:15  loss: 0.8101 (0.8101)  acc1: 43.7500 (43.7500)  time: 2.6286  data: 1.8812  max mem: 3767
+[17:15:30.955394] Test:  [5/6]  eta: 0:00:01  loss: 0.7058 (0.7132)  acc1: 43.7500 (53.1250)  time: 1.0252  data: 0.3137  max mem: 3767
+[17:15:31.038158] Test: Total time: 0:00:06 (1.0392 s / it)
+[17:15:31.040466] * Acc@1 53.125 f1score 0.497 loss 0.713
+[17:15:31.040638] Accuracy of the network on the 96 val images: 53.1%  f1 0.497
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:15:33.808414] Test:  [0/6]  eta: 0:00:16  loss: 0.7055 (0.7055)  acc1: 56.2500 (56.2500)  time: 2.7665  data: 2.0408  max mem: 3767
+[17:15:37.439900] Test:  [5/6]  eta: 0:00:01  loss: 0.7229 (0.7190)  acc1: 56.2500 (51.0417)  time: 1.0662  data: 0.3403  max mem: 3767
+[17:15:37.532700] Test: Total time: 0:00:06 (1.0819 s / it)
+[17:15:37.537658] * Acc@1 51.042 f1score 0.453 loss 0.719
+[17:15:37.537897] Accuracy of the network on the 96 test images: 51.0%  f1 0.453
+[17:16:04.020174] Best F1: 0.497
+[17:16:04.178839] log_dir: experiments/stage2_finetune/harmonizer_vitb_128
+/home/miejo/Brain-Harmony/modules/harmonizer/stage2_finetune/engine_finetune.py:60: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast():
+[17:16:07.050974] Epoch: [16]  [ 0/27]  eta: 0:01:17  lr: 0.000430  loss: 0.7115 (0.7115)  time: 2.8712  data: 2.0998  max mem: 3767
+[17:16:21.712936] Epoch: [16]  [20/27]  eta: 0:00:05  lr: 0.000421  loss: 0.6635 (0.6674)  time: 0.7331  data: 0.0264  max mem: 3767
+[17:16:25.912493] Epoch: [16]  [26/27]  eta: 0:00:00  lr: 0.000418  loss: 0.6697 (0.6688)  time: 0.7043  data: 0.0001  max mem: 3767
+[17:16:26.056993] Epoch: [16] Total time: 0:00:21 (0.8103 s / it)
+[17:16:26.057171] Averaged stats: lr: 0.000418  loss: 0.6697 (0.6688)
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:16:27.902283] Test:  [0/6]  eta: 0:00:11  loss: 0.8097 (0.8097)  acc1: 43.7500 (43.7500)  time: 1.8416  data: 1.1379  max mem: 3767
+[17:16:31.414327] Test:  [5/6]  eta: 0:00:00  loss: 0.7063 (0.7132)  acc1: 43.7500 (53.1250)  time: 0.8922  data: 0.1898  max mem: 3767
+[17:16:31.518617] Test: Total time: 0:00:05 (0.9098 s / it)
+[17:16:31.523275] * Acc@1 53.125 f1score 0.497 loss 0.713
+[17:16:31.523527] Accuracy of the network on the 96 val images: 53.1%  f1 0.497
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:16:34.439442] Test:  [0/6]  eta: 0:00:17  loss: 0.7046 (0.7046)  acc1: 56.2500 (56.2500)  time: 2.9140  data: 2.1874  max mem: 3767
+[17:16:38.062493] Test:  [5/6]  eta: 0:00:01  loss: 0.7224 (0.7184)  acc1: 50.0000 (50.0000)  time: 1.0894  data: 0.3647  max mem: 3767
+[17:16:38.144918] Test: Total time: 0:00:06 (1.1034 s / it)
+[17:16:38.147795] * Acc@1 50.000 f1score 0.446 loss 0.718
+[17:16:38.147971] Accuracy of the network on the 96 test images: 50.0%  f1 0.446
+[17:17:00.325982] Best F1: 0.497
+[17:17:00.695436] log_dir: experiments/stage2_finetune/harmonizer_vitb_128
+/home/miejo/Brain-Harmony/modules/harmonizer/stage2_finetune/engine_finetune.py:60: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast():
+[17:17:03.281353] Epoch: [17]  [ 0/27]  eta: 0:01:09  lr: 0.000417  loss: 0.7097 (0.7097)  time: 2.5850  data: 1.7744  max mem: 3767
+[17:17:17.714261] Epoch: [17]  [20/27]  eta: 0:00:05  lr: 0.000408  loss: 0.6619 (0.6660)  time: 0.7216  data: 0.0133  max mem: 3767
+[17:17:21.909902] Epoch: [17]  [26/27]  eta: 0:00:00  lr: 0.000405  loss: 0.6693 (0.6675)  time: 0.7036  data: 0.0001  max mem: 3767
+[17:17:21.995590] Epoch: [17] Total time: 0:00:21 (0.7889 s / it)
+[17:17:21.995702] Averaged stats: lr: 0.000405  loss: 0.6693 (0.6675)
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:17:23.990556] Test:  [0/6]  eta: 0:00:11  loss: 0.8089 (0.8089)  acc1: 43.7500 (43.7500)  time: 1.9929  data: 1.2915  max mem: 3767
+[17:17:27.505059] Test:  [5/6]  eta: 0:00:00  loss: 0.7054 (0.7131)  acc1: 43.7500 (53.1250)  time: 0.9178  data: 0.2154  max mem: 3767
+[17:17:27.583048] Test: Total time: 0:00:05 (0.9310 s / it)
+[17:17:27.585353] * Acc@1 53.125 f1score 0.497 loss 0.713
+[17:17:27.585559] Accuracy of the network on the 96 val images: 53.1%  f1 0.497
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:17:30.405317] Test:  [0/6]  eta: 0:00:16  loss: 0.7039 (0.7039)  acc1: 56.2500 (56.2500)  time: 2.8185  data: 2.1039  max mem: 3767
+[17:17:34.027248] Test:  [5/6]  eta: 0:00:01  loss: 0.7215 (0.7178)  acc1: 50.0000 (47.9167)  time: 1.0733  data: 0.3508  max mem: 3767
+[17:17:34.110717] Test: Total time: 0:00:06 (1.0874 s / it)
+[17:17:34.112691] * Acc@1 47.917 f1score 0.444 loss 0.718
+[17:17:34.112856] Accuracy of the network on the 96 test images: 47.9%  f1 0.444
+[17:17:52.695851] Best F1: 0.497
+[17:17:52.890238] log_dir: experiments/stage2_finetune/harmonizer_vitb_128
+/home/miejo/Brain-Harmony/modules/harmonizer/stage2_finetune/engine_finetune.py:60: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast():
+[17:17:57.568165] Epoch: [18]  [ 0/27]  eta: 0:02:06  lr: 0.000404  loss: 0.7077 (0.7077)  time: 4.6770  data: 3.9317  max mem: 3767
+[17:18:11.676916] Epoch: [18]  [20/27]  eta: 0:00:06  lr: 0.000394  loss: 0.6605 (0.6648)  time: 0.7054  data: 0.0001  max mem: 3767
+[17:18:15.873748] Epoch: [18]  [26/27]  eta: 0:00:00  lr: 0.000391  loss: 0.6690 (0.6663)  time: 0.7033  data: 0.0001  max mem: 3767
+[17:18:15.983823] Epoch: [18] Total time: 0:00:23 (0.8553 s / it)
+[17:18:15.983920] Averaged stats: lr: 0.000391  loss: 0.6690 (0.6663)
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:18:18.081265] Test:  [0/6]  eta: 0:00:12  loss: 0.8074 (0.8074)  acc1: 43.7500 (43.7500)  time: 2.0955  data: 1.3935  max mem: 3767
+[17:18:21.591070] Test:  [5/6]  eta: 0:00:00  loss: 0.7046 (0.7128)  acc1: 50.0000 (55.2083)  time: 0.9341  data: 0.2324  max mem: 3767
+[17:18:21.671544] Test: Total time: 0:00:05 (0.9477 s / it)
+[17:18:21.674109] * Acc@1 55.208 f1score 0.525 loss 0.713
+[17:18:21.674383] Accuracy of the network on the 96 val images: 55.2%  f1 0.525
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:18:24.143195] Test:  [0/6]  eta: 0:00:14  loss: 0.7031 (0.7031)  acc1: 56.2500 (56.2500)  time: 2.4675  data: 1.7535  max mem: 3767
+[17:18:27.765371] Test:  [5/6]  eta: 0:00:01  loss: 0.7205 (0.7172)  acc1: 43.7500 (45.8333)  time: 1.0149  data: 0.2924  max mem: 3767
+[17:18:27.871258] Test: Total time: 0:00:06 (1.0327 s / it)
+[17:18:27.877807] * Acc@1 45.833 f1score 0.439 loss 0.717
+[17:18:27.878105] Accuracy of the network on the 96 test images: 45.8%  f1 0.439
+[17:18:45.077039] Best F1: 0.525
+[17:18:46.273823] log_dir: experiments/stage2_finetune/harmonizer_vitb_128
+/home/miejo/Brain-Harmony/modules/harmonizer/stage2_finetune/engine_finetune.py:60: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast():
+[17:18:50.151270] Epoch: [19]  [ 0/27]  eta: 0:01:44  lr: 0.000390  loss: 0.7057 (0.7057)  time: 3.8766  data: 3.1257  max mem: 3767
+[17:19:04.278831] Epoch: [19]  [20/27]  eta: 0:00:06  lr: 0.000379  loss: 0.6592 (0.6637)  time: 0.7063  data: 0.0001  max mem: 3767
+[17:19:08.480364] Epoch: [19]  [26/27]  eta: 0:00:00  lr: 0.000376  loss: 0.6679 (0.6652)  time: 0.7042  data: 0.0001  max mem: 3767
+[17:19:08.595005] Epoch: [19] Total time: 0:00:22 (0.8267 s / it)
+[17:19:08.595170] Averaged stats: lr: 0.000376  loss: 0.6679 (0.6652)
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:19:11.320638] Test:  [0/6]  eta: 0:00:16  loss: 0.8053 (0.8053)  acc1: 43.7500 (43.7500)  time: 2.7221  data: 1.9709  max mem: 3767
+[17:19:14.831917] Test:  [5/6]  eta: 0:00:01  loss: 0.7039 (0.7126)  acc1: 50.0000 (54.1667)  time: 1.0388  data: 0.3286  max mem: 3767
+[17:19:14.906792] Test: Total time: 0:00:06 (1.0515 s / it)
+[17:19:14.910939] * Acc@1 54.167 f1score 0.516 loss 0.713
+[17:19:14.911179] Accuracy of the network on the 96 val images: 54.2%  f1 0.516
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:19:16.896516] Test:  [0/6]  eta: 0:00:11  loss: 0.7023 (0.7023)  acc1: 50.0000 (50.0000)  time: 1.9837  data: 1.3128  max mem: 3767
+[17:19:20.546928] Test:  [5/6]  eta: 0:00:00  loss: 0.7195 (0.7164)  acc1: 43.7500 (46.8750)  time: 0.9389  data: 0.2234  max mem: 3767
+[17:19:20.632856] Test: Total time: 0:00:05 (0.9534 s / it)
+[17:19:20.634923] * Acc@1 46.875 f1score 0.455 loss 0.716
+[17:19:20.635085] Accuracy of the network on the 96 test images: 46.9%  f1 0.455
+[17:19:26.005947] Best F1: 0.525
+[17:19:26.795413] log_dir: experiments/stage2_finetune/harmonizer_vitb_128
+/home/miejo/Brain-Harmony/modules/harmonizer/stage2_finetune/engine_finetune.py:60: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast():
+[17:19:31.220777] Epoch: [20]  [ 0/27]  eta: 0:01:59  lr: 0.000375  loss: 0.7033 (0.7033)  time: 4.4245  data: 3.6570  max mem: 3767
+[17:19:45.378598] Epoch: [20]  [20/27]  eta: 0:00:06  lr: 0.000364  loss: 0.6580 (0.6626)  time: 0.7079  data: 0.0001  max mem: 3767
+[17:19:49.589430] Epoch: [20]  [26/27]  eta: 0:00:00  lr: 0.000360  loss: 0.6664 (0.6642)  time: 0.7059  data: 0.0001  max mem: 3767
+[17:19:49.702533] Epoch: [20] Total time: 0:00:22 (0.8484 s / it)
+[17:19:49.702676] Averaged stats: lr: 0.000360  loss: 0.6664 (0.6642)
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:19:52.320353] Test:  [0/6]  eta: 0:00:15  loss: 0.8024 (0.8024)  acc1: 43.7500 (43.7500)  time: 2.6147  data: 1.8762  max mem: 3767
+[17:19:55.841476] Test:  [5/6]  eta: 0:00:01  loss: 0.7029 (0.7121)  acc1: 50.0000 (54.1667)  time: 1.0225  data: 0.3130  max mem: 3767
+[17:19:55.919473] Test: Total time: 0:00:06 (1.0358 s / it)
+[17:19:55.921916] * Acc@1 54.167 f1score 0.521 loss 0.712
+[17:19:55.922100] Accuracy of the network on the 96 val images: 54.2%  f1 0.521
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:19:58.295277] Test:  [0/6]  eta: 0:00:14  loss: 0.7016 (0.7016)  acc1: 50.0000 (50.0000)  time: 2.3718  data: 1.6506  max mem: 3767
+[17:20:01.926269] Test:  [5/6]  eta: 0:00:01  loss: 0.7186 (0.7155)  acc1: 37.5000 (44.7917)  time: 1.0003  data: 0.2753  max mem: 3767
+[17:20:02.021311] Test: Total time: 0:00:06 (1.0164 s / it)
+[17:20:02.025403] * Acc@1 44.792 f1score 0.441 loss 0.715
+[17:20:02.025654] Accuracy of the network on the 96 test images: 44.8%  f1 0.441
+[17:20:09.604002] Best F1: 0.525
+[17:20:09.779963] log_dir: experiments/stage2_finetune/harmonizer_vitb_128
+/home/miejo/Brain-Harmony/modules/harmonizer/stage2_finetune/engine_finetune.py:60: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast():
+[17:20:12.607846] Epoch: [21]  [ 0/27]  eta: 0:01:16  lr: 0.000360  loss: 0.7006 (0.7006)  time: 2.8268  data: 2.0246  max mem: 3767
+[17:20:26.881027] Epoch: [21]  [20/27]  eta: 0:00:05  lr: 0.000348  loss: 0.6569 (0.6617)  time: 0.7136  data: 0.0034  max mem: 3767
+[17:20:31.100774] Epoch: [21]  [26/27]  eta: 0:00:00  lr: 0.000345  loss: 0.6667 (0.6633)  time: 0.7073  data: 0.0001  max mem: 3767
+[17:20:31.246519] Epoch: [21] Total time: 0:00:21 (0.7951 s / it)
+[17:20:31.246696] Averaged stats: lr: 0.000345  loss: 0.6667 (0.6633)
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:20:33.704182] Test:  [0/6]  eta: 0:00:14  loss: 0.7984 (0.7984)  acc1: 43.7500 (43.7500)  time: 2.4541  data: 1.7177  max mem: 3767
+[17:20:37.231942] Test:  [5/6]  eta: 0:00:00  loss: 0.7018 (0.7114)  acc1: 50.0000 (51.0417)  time: 0.9969  data: 0.2864  max mem: 3767
+[17:20:37.310874] Test: Total time: 0:00:06 (1.0102 s / it)
+[17:20:37.313099] * Acc@1 51.042 f1score 0.495 loss 0.711
+[17:20:37.313267] Accuracy of the network on the 96 val images: 51.0%  f1 0.495
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:20:40.453517] Test:  [0/6]  eta: 0:00:18  loss: 0.7010 (0.7010)  acc1: 50.0000 (50.0000)  time: 3.1389  data: 2.4088  max mem: 3767
+[17:20:44.091372] Test:  [5/6]  eta: 0:00:01  loss: 0.7175 (0.7145)  acc1: 37.5000 (43.7500)  time: 1.1294  data: 0.4016  max mem: 3767
+[17:20:44.194957] Test: Total time: 0:00:06 (1.1468 s / it)
+[17:20:44.200814] * Acc@1 43.750 f1score 0.434 loss 0.715
+[17:20:44.201048] Accuracy of the network on the 96 test images: 43.8%  f1 0.434
+[17:20:49.164734] Best F1: 0.525
+[17:20:49.352305] log_dir: experiments/stage2_finetune/harmonizer_vitb_128
+/home/miejo/Brain-Harmony/modules/harmonizer/stage2_finetune/engine_finetune.py:60: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast():
+[17:20:53.021843] Epoch: [22]  [ 0/27]  eta: 0:01:39  lr: 0.000344  loss: 0.6975 (0.6975)  time: 3.6684  data: 2.8996  max mem: 3767
+[17:21:07.465748] Epoch: [22]  [20/27]  eta: 0:00:06  lr: 0.000332  loss: 0.6559 (0.6609)  time: 0.7222  data: 0.0114  max mem: 3767
+[17:21:11.690136] Epoch: [22]  [26/27]  eta: 0:00:00  lr: 0.000328  loss: 0.6637 (0.6625)  time: 0.7086  data: 0.0001  max mem: 3767
+[17:21:11.776215] Epoch: [22] Total time: 0:00:22 (0.8305 s / it)
+[17:21:11.776306] Averaged stats: lr: 0.000328  loss: 0.6637 (0.6625)
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:21:14.066168] Test:  [0/6]  eta: 0:00:13  loss: 0.7932 (0.7932)  acc1: 43.7500 (43.7500)  time: 2.2881  data: 1.5827  max mem: 3767
+[17:21:17.599771] Test:  [5/6]  eta: 0:00:00  loss: 0.7010 (0.7107)  acc1: 50.0000 (51.0417)  time: 0.9702  data: 0.2640  max mem: 3767
+[17:21:17.676111] Test: Total time: 0:00:05 (0.9831 s / it)
+[17:21:17.679273] * Acc@1 51.042 f1score 0.501 loss 0.711
+[17:21:17.679505] Accuracy of the network on the 96 val images: 51.0%  f1 0.501
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:21:20.307428] Test:  [0/6]  eta: 0:00:15  loss: 0.7005 (0.7005)  acc1: 50.0000 (50.0000)  time: 2.6263  data: 1.9254  max mem: 3767
+[17:21:23.950147] Test:  [5/6]  eta: 0:00:01  loss: 0.7167 (0.7135)  acc1: 37.5000 (45.8333)  time: 1.0447  data: 0.3211  max mem: 3767
+[17:21:24.036384] Test: Total time: 0:00:06 (1.0593 s / it)
+[17:21:24.038700] * Acc@1 45.833 f1score 0.456 loss 0.713
+[17:21:24.038866] Accuracy of the network on the 96 test images: 45.8%  f1 0.456
+[17:21:30.140393] Best F1: 0.525
+[17:21:30.487214] log_dir: experiments/stage2_finetune/harmonizer_vitb_128
+/home/miejo/Brain-Harmony/modules/harmonizer/stage2_finetune/engine_finetune.py:60: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast():
+[17:21:34.015897] Epoch: [23]  [ 0/27]  eta: 0:01:35  lr: 0.000328  loss: 0.6939 (0.6939)  time: 3.5278  data: 2.7722  max mem: 3767
+[17:21:48.355673] Epoch: [23]  [20/27]  eta: 0:00:05  lr: 0.000315  loss: 0.6550 (0.6602)  time: 0.7170  data: 0.0058  max mem: 3767
+[17:21:52.581804] Epoch: [23]  [26/27]  eta: 0:00:00  lr: 0.000311  loss: 0.6615 (0.6619)  time: 0.7090  data: 0.0001  max mem: 3767
+[17:21:52.702619] Epoch: [23] Total time: 0:00:22 (0.8228 s / it)
+[17:21:52.702786] Averaged stats: lr: 0.000311  loss: 0.6615 (0.6619)
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:21:55.454326] Test:  [0/6]  eta: 0:00:16  loss: 0.7864 (0.7864)  acc1: 43.7500 (43.7500)  time: 2.7481  data: 2.0173  max mem: 3767
+[17:21:58.985291] Test:  [5/6]  eta: 0:00:01  loss: 0.7001 (0.7098)  acc1: 50.0000 (54.1667)  time: 1.0464  data: 0.3364  max mem: 3767
+[17:21:59.107926] Test: Total time: 0:00:06 (1.0671 s / it)
+[17:21:59.110238] * Acc@1 54.167 f1score 0.537 loss 0.710
+[17:21:59.110418] Accuracy of the network on the 96 val images: 54.2%  f1 0.537
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:22:01.881232] Test:  [0/6]  eta: 0:00:16  loss: 0.7003 (0.7003)  acc1: 56.2500 (56.2500)  time: 2.7694  data: 2.0699  max mem: 3767
+[17:22:05.526401] Test:  [5/6]  eta: 0:00:01  loss: 0.7158 (0.7124)  acc1: 37.5000 (46.8750)  time: 1.0690  data: 0.3451  max mem: 3767
+[17:22:05.608689] Test: Total time: 0:00:06 (1.0829 s / it)
+[17:22:05.613455] * Acc@1 46.875 f1score 0.468 loss 0.712
+[17:22:05.613742] Accuracy of the network on the 96 test images: 46.9%  f1 0.468
+[17:22:22.474722] Best F1: 0.537
+[17:22:22.690749] log_dir: experiments/stage2_finetune/harmonizer_vitb_128
+/home/miejo/Brain-Harmony/modules/harmonizer/stage2_finetune/engine_finetune.py:60: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast():
+[17:22:25.435232] Epoch: [24]  [ 0/27]  eta: 0:01:14  lr: 0.000311  loss: 0.6896 (0.6896)  time: 2.7433  data: 1.9513  max mem: 3767
+[17:22:40.377007] Epoch: [24]  [20/27]  eta: 0:00:05  lr: 0.000298  loss: 0.6541 (0.6597)  time: 0.7471  data: 0.0386  max mem: 3767
+[17:22:44.590738] Epoch: [24]  [26/27]  eta: 0:00:00  lr: 0.000294  loss: 0.6600 (0.6615)  time: 0.7067  data: 0.0001  max mem: 3767
+[17:22:44.694428] Epoch: [24] Total time: 0:00:22 (0.8149 s / it)
+[17:22:44.694610] Averaged stats: lr: 0.000294  loss: 0.6600 (0.6615)
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:22:46.937250] Test:  [0/6]  eta: 0:00:13  loss: 0.7781 (0.7781)  acc1: 43.7500 (43.7500)  time: 2.2393  data: 1.5368  max mem: 3767
+[17:22:50.492017] Test:  [5/6]  eta: 0:00:00  loss: 0.6995 (0.7090)  acc1: 50.0000 (56.2500)  time: 0.9656  data: 0.2620  max mem: 3767
+[17:22:50.575716] Test: Total time: 0:00:05 (0.9797 s / it)
+[17:22:50.578049] * Acc@1 56.250 f1score 0.562 loss 0.709
+[17:22:50.578221] Accuracy of the network on the 96 val images: 56.2%  f1 0.562
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:22:52.696033] Test:  [0/6]  eta: 0:00:12  loss: 0.7005 (0.7005)  acc1: 50.0000 (50.0000)  time: 2.1162  data: 1.4407  max mem: 3767
+[17:22:56.336472] Test:  [5/6]  eta: 0:00:00  loss: 0.7147 (0.7114)  acc1: 37.5000 (44.7917)  time: 0.9593  data: 0.2403  max mem: 3767
+[17:22:56.443955] Test: Total time: 0:00:05 (0.9775 s / it)
+[17:22:56.450551] * Acc@1 44.792 f1score 0.448 loss 0.711
+[17:22:56.450899] Accuracy of the network on the 96 test images: 44.8%  f1 0.448
+[17:23:15.598325] Best F1: 0.562
+[17:23:15.674949] log_dir: experiments/stage2_finetune/harmonizer_vitb_128
+/home/miejo/Brain-Harmony/modules/harmonizer/stage2_finetune/engine_finetune.py:60: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast():
+[17:23:18.559182] Epoch: [25]  [ 0/27]  eta: 0:01:17  lr: 0.000294  loss: 0.6847 (0.6847)  time: 2.8834  data: 2.1019  max mem: 3767
+[17:23:33.975320] Epoch: [25]  [20/27]  eta: 0:00:06  lr: 0.000281  loss: 0.6532 (0.6593)  time: 0.7708  data: 0.0637  max mem: 3767
+[17:23:38.181608] Epoch: [25]  [26/27]  eta: 0:00:00  lr: 0.000277  loss: 0.6586 (0.6613)  time: 0.7053  data: 0.0001  max mem: 3767
+[17:23:38.277507] Epoch: [25] Total time: 0:00:22 (0.8371 s / it)
+[17:23:38.277665] Averaged stats: lr: 0.000277  loss: 0.6586 (0.6613)
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:23:41.027926] Test:  [0/6]  eta: 0:00:16  loss: 0.7679 (0.7679)  acc1: 43.7500 (43.7500)  time: 2.7470  data: 2.0032  max mem: 3767
+[17:23:44.543185] Test:  [5/6]  eta: 0:00:01  loss: 0.6993 (0.7082)  acc1: 50.0000 (54.1667)  time: 1.0436  data: 0.3340  max mem: 3767
+[17:23:44.638514] Test: Total time: 0:00:06 (1.0597 s / it)
+[17:23:44.640897] * Acc@1 54.167 f1score 0.541 loss 0.708
+[17:23:44.641089] Accuracy of the network on the 96 val images: 54.2%  f1 0.541
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:23:47.407776] Test:  [0/6]  eta: 0:00:16  loss: 0.7013 (0.7013)  acc1: 56.2500 (56.2500)  time: 2.7653  data: 2.0387  max mem: 3767
+[17:23:51.037699] Test:  [5/6]  eta: 0:00:01  loss: 0.7111 (0.7106)  acc1: 37.5000 (42.7083)  time: 1.0658  data: 0.3400  max mem: 3767
+[17:23:51.166126] Test: Total time: 0:00:06 (1.0874 s / it)
+[17:23:51.169570] * Acc@1 42.708 f1score 0.426 loss 0.711
+[17:23:51.169931] Accuracy of the network on the 96 test images: 42.7%  f1 0.426
+[17:23:56.896660] Best F1: 0.562
+[17:23:57.059262] log_dir: experiments/stage2_finetune/harmonizer_vitb_128
+/home/miejo/Brain-Harmony/modules/harmonizer/stage2_finetune/engine_finetune.py:60: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast():
+[17:24:01.171788] Epoch: [26]  [ 0/27]  eta: 0:01:51  lr: 0.000277  loss: 0.6792 (0.6792)  time: 4.1116  data: 3.3443  max mem: 3767
+[17:24:15.359939] Epoch: [26]  [20/27]  eta: 0:00:06  lr: 0.000264  loss: 0.6521 (0.6592)  time: 0.7094  data: 0.0001  max mem: 3767
+[17:24:19.579976] Epoch: [26]  [26/27]  eta: 0:00:00  lr: 0.000260  loss: 0.6574 (0.6613)  time: 0.7073  data: 0.0001  max mem: 3767
+[17:24:19.718175] Epoch: [26] Total time: 0:00:22 (0.8392 s / it)
+[17:24:19.718351] Averaged stats: lr: 0.000260  loss: 0.6574 (0.6613)
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:24:21.915041] Test:  [0/6]  eta: 0:00:13  loss: 0.7560 (0.7560)  acc1: 43.7500 (43.7500)  time: 2.1931  data: 1.4899  max mem: 3767
+[17:24:25.443034] Test:  [5/6]  eta: 0:00:00  loss: 0.6997 (0.7078)  acc1: 43.7500 (48.9583)  time: 0.9534  data: 0.2485  max mem: 3767
+[17:24:25.522713] Test: Total time: 0:00:05 (0.9669 s / it)
+[17:24:25.526776] * Acc@1 48.958 f1score 0.487 loss 0.708
+[17:24:25.527017] Accuracy of the network on the 96 val images: 49.0%  f1 0.487
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:24:28.177953] Test:  [0/6]  eta: 0:00:15  loss: 0.7031 (0.7031)  acc1: 50.0000 (50.0000)  time: 2.6491  data: 1.9274  max mem: 3767
+[17:24:31.815423] Test:  [5/6]  eta: 0:00:01  loss: 0.7074 (0.7102)  acc1: 43.7500 (46.8750)  time: 1.0477  data: 0.3214  max mem: 3767
+[17:24:31.902176] Test: Total time: 0:00:06 (1.0623 s / it)
+[17:24:31.904275] * Acc@1 46.875 f1score 0.459 loss 0.710
+[17:24:31.904439] Accuracy of the network on the 96 test images: 46.9%  f1 0.459
+[17:24:37.672699] Best F1: 0.562
+[17:24:37.964312] log_dir: experiments/stage2_finetune/harmonizer_vitb_128
+/home/miejo/Brain-Harmony/modules/harmonizer/stage2_finetune/engine_finetune.py:60: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast():
+[17:24:41.244026] Epoch: [27]  [ 0/27]  eta: 0:01:28  lr: 0.000259  loss: 0.6734 (0.6734)  time: 3.2787  data: 2.5039  max mem: 3767
+[17:24:55.641935] Epoch: [27]  [20/27]  eta: 0:00:05  lr: 0.000246  loss: 0.6510 (0.6593)  time: 0.7199  data: 0.0092  max mem: 3767
+[17:24:59.864750] Epoch: [27]  [26/27]  eta: 0:00:00  lr: 0.000242  loss: 0.6523 (0.6613)  time: 0.7083  data: 0.0001  max mem: 3767
+[17:24:59.974166] Epoch: [27] Total time: 0:00:22 (0.8152 s / it)
+[17:24:59.974346] Averaged stats: lr: 0.000242  loss: 0.6523 (0.6613)
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:25:02.523745] Test:  [0/6]  eta: 0:00:15  loss: 0.7433 (0.7433)  acc1: 50.0000 (50.0000)  time: 2.5459  data: 1.7915  max mem: 3767
+[17:25:06.052851] Test:  [5/6]  eta: 0:00:01  loss: 0.7012 (0.7081)  acc1: 50.0000 (51.0417)  time: 1.0124  data: 0.2987  max mem: 3767
+[17:25:06.135525] Test: Total time: 0:00:06 (1.0264 s / it)
+[17:25:06.137872] * Acc@1 51.042 f1score 0.504 loss 0.708
+[17:25:06.138043] Accuracy of the network on the 96 val images: 51.0%  f1 0.504
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:25:08.761370] Test:  [0/6]  eta: 0:00:15  loss: 0.7060 (0.7060)  acc1: 43.7500 (43.7500)  time: 2.6218  data: 1.8985  max mem: 3767
+[17:25:12.404723] Test:  [5/6]  eta: 0:00:01  loss: 0.7060 (0.7107)  acc1: 43.7500 (43.7500)  time: 1.0441  data: 0.3166  max mem: 3767
+[17:25:12.488355] Test: Total time: 0:00:06 (1.0583 s / it)
+[17:25:12.490386] * Acc@1 43.750 f1score 0.417 loss 0.711
+[17:25:12.490575] Accuracy of the network on the 96 test images: 43.8%  f1 0.417
+[17:25:21.457891] Best F1: 0.562
+[17:25:21.682938] log_dir: experiments/stage2_finetune/harmonizer_vitb_128
+/home/miejo/Brain-Harmony/modules/harmonizer/stage2_finetune/engine_finetune.py:60: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast():
+[17:25:24.530833] Epoch: [28]  [ 0/27]  eta: 0:01:16  lr: 0.000242  loss: 0.6676 (0.6676)  time: 2.8469  data: 2.0696  max mem: 3767
+[17:25:39.475945] Epoch: [28]  [20/27]  eta: 0:00:05  lr: 0.000229  loss: 0.6472 (0.6596)  time: 0.7472  data: 0.0365  max mem: 3767
+[17:25:43.697474] Epoch: [28]  [26/27]  eta: 0:00:00  lr: 0.000225  loss: 0.6472 (0.6614)  time: 0.7082  data: 0.0001  max mem: 3767
+[17:25:43.789085] Epoch: [28] Total time: 0:00:22 (0.8187 s / it)
+[17:25:43.789193] Averaged stats: lr: 0.000225  loss: 0.6472 (0.6614)
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:25:46.418851] Test:  [0/6]  eta: 0:00:15  loss: 0.7309 (0.7309)  acc1: 50.0000 (50.0000)  time: 2.6276  data: 1.8748  max mem: 3767
+[17:25:49.947913] Test:  [5/6]  eta: 0:00:01  loss: 0.7037 (0.7093)  acc1: 50.0000 (51.0417)  time: 1.0260  data: 0.3126  max mem: 3767
+[17:25:50.036737] Test: Total time: 0:00:06 (1.0410 s / it)
+[17:25:50.038802] * Acc@1 51.042 f1score 0.498 loss 0.709
+[17:25:50.038966] Accuracy of the network on the 96 val images: 51.0%  f1 0.498
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:25:52.268579] Test:  [0/6]  eta: 0:00:13  loss: 0.7098 (0.7098)  acc1: 43.7500 (43.7500)  time: 2.2283  data: 1.5544  max mem: 3767
+[17:25:55.912224] Test:  [5/6]  eta: 0:00:00  loss: 0.7098 (0.7120)  acc1: 43.7500 (44.7917)  time: 0.9786  data: 0.2592  max mem: 3767
+[17:25:56.018084] Test: Total time: 0:00:05 (0.9964 s / it)
+[17:25:56.022978] * Acc@1 44.792 f1score 0.420 loss 0.712
+[17:25:56.023172] Accuracy of the network on the 96 test images: 44.8%  f1 0.420
+[17:26:00.236643] Best F1: 0.562
+[17:26:00.489342] log_dir: experiments/stage2_finetune/harmonizer_vitb_128
+/home/miejo/Brain-Harmony/modules/harmonizer/stage2_finetune/engine_finetune.py:60: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast():
+[17:26:04.714373] Epoch: [29]  [ 0/27]  eta: 0:01:54  lr: 0.000224  loss: 0.6627 (0.6627)  time: 4.2241  data: 3.4782  max mem: 3767
+[17:26:18.920370] Epoch: [29]  [20/27]  eta: 0:00:06  lr: 0.000212  loss: 0.6458 (0.6601)  time: 0.7103  data: 0.0001  max mem: 3767
+[17:26:23.139948] Epoch: [29]  [26/27]  eta: 0:00:00  lr: 0.000208  loss: 0.6458 (0.6612)  time: 0.7077  data: 0.0001  max mem: 3767
+[17:26:23.247433] Epoch: [29] Total time: 0:00:22 (0.8429 s / it)
+[17:26:23.247623] Averaged stats: lr: 0.000208  loss: 0.6458 (0.6612)
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:26:26.528162] Test:  [0/6]  eta: 0:00:19  loss: 0.7209 (0.7209)  acc1: 56.2500 (56.2500)  time: 3.2771  data: 2.5450  max mem: 3767
+[17:26:30.060533] Test:  [5/6]  eta: 0:00:01  loss: 0.7066 (0.7111)  acc1: 50.0000 (50.0000)  time: 1.1348  data: 0.4243  max mem: 3767
+[17:26:30.155371] Test: Total time: 0:00:06 (1.1508 s / it)
+[17:26:30.162210] * Acc@1 50.000 f1score 0.482 loss 0.711
+[17:26:30.162555] Accuracy of the network on the 96 val images: 50.0%  f1 0.482
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:26:32.227683] Test:  [0/6]  eta: 0:00:12  loss: 0.7135 (0.7135)  acc1: 43.7500 (43.7500)  time: 2.0632  data: 1.3852  max mem: 3767
+[17:26:35.876179] Test:  [5/6]  eta: 0:00:00  loss: 0.7132 (0.7137)  acc1: 43.7500 (45.8333)  time: 0.9518  data: 0.2310  max mem: 3767
+[17:26:35.951002] Test: Total time: 0:00:05 (0.9646 s / it)
+[17:26:35.954160] * Acc@1 45.833 f1score 0.415 loss 0.714
+[17:26:35.954358] Accuracy of the network on the 96 test images: 45.8%  f1 0.415
+[17:26:41.729217] Best F1: 0.562
+[17:26:41.979243] log_dir: experiments/stage2_finetune/harmonizer_vitb_128
+/home/miejo/Brain-Harmony/modules/harmonizer/stage2_finetune/engine_finetune.py:60: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast():
+[17:26:44.812571] Epoch: [30]  [ 0/27]  eta: 0:01:16  lr: 0.000207  loss: 0.6590 (0.6590)  time: 2.8321  data: 2.0606  max mem: 3767
+[17:26:59.070349] Epoch: [30]  [20/27]  eta: 0:00:05  lr: 0.000195  loss: 0.6498 (0.6607)  time: 0.7129  data: 0.0001  max mem: 3767
+[17:27:03.299813] Epoch: [30]  [26/27]  eta: 0:00:00  lr: 0.000191  loss: 0.6502 (0.6608)  time: 0.7094  data: 0.0001  max mem: 3767
+[17:27:03.387810] Epoch: [30] Total time: 0:00:21 (0.7929 s / it)
+[17:27:03.387905] Averaged stats: lr: 0.000191  loss: 0.6502 (0.6608)
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:27:06.364358] Test:  [0/6]  eta: 0:00:17  loss: 0.7148 (0.7148)  acc1: 56.2500 (56.2500)  time: 2.9747  data: 2.2116  max mem: 3767
+[17:27:09.898683] Test:  [5/6]  eta: 0:00:01  loss: 0.7088 (0.7126)  acc1: 50.0000 (48.9583)  time: 1.0847  data: 0.3687  max mem: 3767
+[17:27:10.005432] Test: Total time: 0:00:06 (1.1027 s / it)
+[17:27:10.012918] * Acc@1 48.958 f1score 0.469 loss 0.713
+[17:27:10.013137] Accuracy of the network on the 96 val images: 49.0%  f1 0.469
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:27:12.971850] Test:  [0/6]  eta: 0:00:17  loss: 0.7159 (0.7159)  acc1: 50.0000 (50.0000)  time: 2.9569  data: 2.2233  max mem: 3767
+[17:27:16.618989] Test:  [5/6]  eta: 0:00:01  loss: 0.7140 (0.7152)  acc1: 50.0000 (47.9167)  time: 1.1006  data: 0.3707  max mem: 3767
+[17:27:16.716732] Test: Total time: 0:00:06 (1.1171 s / it)
+[17:27:16.718826] * Acc@1 47.917 f1score 0.431 loss 0.715
+[17:27:16.718993] Accuracy of the network on the 96 test images: 47.9%  f1 0.431
+[17:27:25.292960] Best F1: 0.562
+[17:27:25.646325] log_dir: experiments/stage2_finetune/harmonizer_vitb_128
+/home/miejo/Brain-Harmony/modules/harmonizer/stage2_finetune/engine_finetune.py:60: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast():
+[17:27:29.405244] Epoch: [31]  [ 0/27]  eta: 0:01:41  lr: 0.000190  loss: 0.6569 (0.6569)  time: 3.7577  data: 2.9937  max mem: 3767
+[17:27:43.604793] Epoch: [31]  [20/27]  eta: 0:00:05  lr: 0.000178  loss: 0.6511 (0.6610)  time: 0.7099  data: 0.0001  max mem: 3767
+[17:27:47.823088] Epoch: [31]  [26/27]  eta: 0:00:00  lr: 0.000174  loss: 0.6407 (0.6599)  time: 0.7075  data: 0.0001  max mem: 3767
+[17:27:47.915029] Epoch: [31] Total time: 0:00:22 (0.8248 s / it)
+[17:27:47.915190] Averaged stats: lr: 0.000174  loss: 0.6407 (0.6599)
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:27:50.566334] Test:  [0/6]  eta: 0:00:15  loss: 0.7135 (0.7135)  acc1: 56.2500 (56.2500)  time: 2.6477  data: 1.8925  max mem: 3767
+[17:27:54.097966] Test:  [5/6]  eta: 0:00:01  loss: 0.7095 (0.7132)  acc1: 50.0000 (48.9583)  time: 1.0298  data: 0.3156  max mem: 3767
+[17:27:54.185827] Test: Total time: 0:00:06 (1.0446 s / it)
+[17:27:54.188211] * Acc@1 48.958 f1score 0.464 loss 0.713
+[17:27:54.188384] Accuracy of the network on the 96 val images: 49.0%  f1 0.464
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:27:56.185754] Test:  [0/6]  eta: 0:00:11  loss: 0.7158 (0.7158)  acc1: 50.0000 (50.0000)  time: 1.9957  data: 1.3182  max mem: 3767
+[17:28:00.012164] Test:  [5/6]  eta: 0:00:00  loss: 0.7146 (0.7153)  acc1: 50.0000 (47.9167)  time: 0.9703  data: 0.2503  max mem: 3767
+[17:28:00.119379] Test: Total time: 0:00:05 (0.9884 s / it)
+[17:28:00.124371] * Acc@1 47.917 f1score 0.431 loss 0.715
+[17:28:00.124654] Accuracy of the network on the 96 test images: 47.9%  f1 0.431
+[17:28:04.643291] Best F1: 0.562
+[17:28:04.879880] log_dir: experiments/stage2_finetune/harmonizer_vitb_128
+/home/miejo/Brain-Harmony/modules/harmonizer/stage2_finetune/engine_finetune.py:60: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast():
+[17:28:08.728114] Epoch: [32]  [ 0/27]  eta: 0:01:43  lr: 0.000173  loss: 0.6564 (0.6564)  time: 3.8470  data: 3.0814  max mem: 3767
+[17:28:22.952632] Epoch: [32]  [20/27]  eta: 0:00:06  lr: 0.000161  loss: 0.6527 (0.6607)  time: 0.7112  data: 0.0001  max mem: 3767
+[17:28:27.175205] Epoch: [32]  [26/27]  eta: 0:00:00  lr: 0.000158  loss: 0.6360 (0.6587)  time: 0.7085  data: 0.0001  max mem: 3767
+[17:28:27.271373] Epoch: [32] Total time: 0:00:22 (0.8293 s / it)
+[17:28:27.271537] Averaged stats: lr: 0.000158  loss: 0.6360 (0.6587)
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:28:29.305444] Test:  [0/6]  eta: 0:00:12  loss: 0.7172 (0.7172)  acc1: 56.2500 (56.2500)  time: 2.0306  data: 1.3215  max mem: 3767
+[17:28:33.069989] Test:  [5/6]  eta: 0:00:00  loss: 0.7082 (0.7127)  acc1: 50.0000 (48.9583)  time: 0.9657  data: 0.2582  max mem: 3767
+[17:28:33.165046] Test: Total time: 0:00:05 (0.9818 s / it)
+[17:28:33.169603] * Acc@1 48.958 f1score 0.469 loss 0.713
+[17:28:33.169810] Accuracy of the network on the 96 val images: 49.0%  f1 0.469
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:28:35.279801] Test:  [0/6]  eta: 0:00:12  loss: 0.7131 (0.7131)  acc1: 50.0000 (50.0000)  time: 2.1083  data: 1.4307  max mem: 3767
+[17:28:38.931254] Test:  [5/6]  eta: 0:00:00  loss: 0.7131 (0.7142)  acc1: 50.0000 (47.9167)  time: 0.9599  data: 0.2386  max mem: 3767
+[17:28:39.026870] Test: Total time: 0:00:05 (0.9760 s / it)
+[17:28:39.032433] * Acc@1 47.917 f1score 0.431 loss 0.714
+[17:28:39.032766] Accuracy of the network on the 96 test images: 47.9%  f1 0.431
+[17:28:44.914705] Best F1: 0.562
+[17:28:45.173080] log_dir: experiments/stage2_finetune/harmonizer_vitb_128
+/home/miejo/Brain-Harmony/modules/harmonizer/stage2_finetune/engine_finetune.py:60: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast():
+[17:28:49.720997] Epoch: [33]  [ 0/27]  eta: 0:02:02  lr: 0.000157  loss: 0.6572 (0.6572)  time: 4.5469  data: 3.7871  max mem: 3767
+[17:29:03.940338] Epoch: [33]  [20/27]  eta: 0:00:06  lr: 0.000145  loss: 0.6534 (0.6596)  time: 0.7109  data: 0.0001  max mem: 3767
+[17:29:08.165354] Epoch: [33]  [26/27]  eta: 0:00:00  lr: 0.000142  loss: 0.6402 (0.6571)  time: 0.7084  data: 0.0001  max mem: 3767
+[17:29:08.273423] Epoch: [33] Total time: 0:00:23 (0.8556 s / it)
+[17:29:08.273602] Averaged stats: lr: 0.000142  loss: 0.6402 (0.6571)
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:29:11.289005] Test:  [0/6]  eta: 0:00:18  loss: 0.7234 (0.7234)  acc1: 56.2500 (56.2500)  time: 3.0120  data: 2.2587  max mem: 3767
+[17:29:14.823903] Test:  [5/6]  eta: 0:00:01  loss: 0.7063 (0.7117)  acc1: 56.2500 (51.0417)  time: 1.0910  data: 0.3766  max mem: 3767
+[17:29:14.904514] Test: Total time: 0:00:06 (1.1047 s / it)
+[17:29:14.907536] * Acc@1 51.042 f1score 0.495 loss 0.712
+[17:29:14.907753] Accuracy of the network on the 96 val images: 51.0%  f1 0.495
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:29:17.676946] Test:  [0/6]  eta: 0:00:16  loss: 0.7092 (0.7092)  acc1: 43.7500 (43.7500)  time: 2.7675  data: 2.0318  max mem: 3767
+[17:29:21.326108] Test:  [5/6]  eta: 0:00:01  loss: 0.7092 (0.7124)  acc1: 43.7500 (46.8750)  time: 1.0693  data: 0.3388  max mem: 3767
+[17:29:21.414234] Test: Total time: 0:00:06 (1.0842 s / it)
+[17:29:21.416649] * Acc@1 46.875 f1score 0.430 loss 0.712
+[17:29:21.416827] Accuracy of the network on the 96 test images: 46.9%  f1 0.430
+[17:29:25.593511] Best F1: 0.562
+[17:29:26.067456] log_dir: experiments/stage2_finetune/harmonizer_vitb_128
+/home/miejo/Brain-Harmony/modules/harmonizer/stage2_finetune/engine_finetune.py:60: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast():
+[17:29:28.793005] Epoch: [34]  [ 0/27]  eta: 0:01:13  lr: 0.000141  loss: 0.6589 (0.6589)  time: 2.7245  data: 1.9304  max mem: 3767
+[17:29:43.055787] Epoch: [34]  [20/27]  eta: 0:00:05  lr: 0.000130  loss: 0.6527 (0.6581)  time: 0.7131  data: 0.0011  max mem: 3767
+[17:29:47.279398] Epoch: [34]  [26/27]  eta: 0:00:00  lr: 0.000126  loss: 0.6442 (0.6555)  time: 0.7086  data: 0.0001  max mem: 3767
+[17:29:47.380210] Epoch: [34] Total time: 0:00:21 (0.7894 s / it)
+[17:29:47.380400] Averaged stats: lr: 0.000126  loss: 0.6442 (0.6555)
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:29:50.450766] Test:  [0/6]  eta: 0:00:18  loss: 0.7303 (0.7303)  acc1: 50.0000 (50.0000)  time: 3.0669  data: 2.3160  max mem: 3767
+[17:29:53.986620] Test:  [5/6]  eta: 0:00:01  loss: 0.7045 (0.7109)  acc1: 50.0000 (50.0000)  time: 1.1003  data: 0.3862  max mem: 3767
+[17:29:54.088901] Test: Total time: 0:00:06 (1.1176 s / it)
+[17:29:54.095053] * Acc@1 50.000 f1score 0.489 loss 0.711
+[17:29:54.095263] Accuracy of the network on the 96 val images: 50.0%  f1 0.489
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:29:56.935022] Test:  [0/6]  eta: 0:00:17  loss: 0.7055 (0.7055)  acc1: 43.7500 (43.7500)  time: 2.8380  data: 2.1326  max mem: 3767
+[17:30:00.582920] Test:  [5/6]  eta: 0:00:01  loss: 0.7055 (0.7109)  acc1: 43.7500 (44.7917)  time: 1.0809  data: 0.3556  max mem: 3767
+[17:30:00.679119] Test: Total time: 0:00:06 (1.0971 s / it)
+[17:30:00.686089] * Acc@1 44.792 f1score 0.414 loss 0.711
+[17:30:00.686425] Accuracy of the network on the 96 test images: 44.8%  f1 0.414
+[17:30:05.035938] Best F1: 0.562
+[17:30:05.241068] log_dir: experiments/stage2_finetune/harmonizer_vitb_128
+/home/miejo/Brain-Harmony/modules/harmonizer/stage2_finetune/engine_finetune.py:60: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast():
+[17:30:08.744933] Epoch: [35]  [ 0/27]  eta: 0:01:34  lr: 0.000126  loss: 0.6610 (0.6610)  time: 3.5028  data: 2.7178  max mem: 3767
+[17:30:22.971122] Epoch: [35]  [20/27]  eta: 0:00:05  lr: 0.000115  loss: 0.6516 (0.6566)  time: 0.7113  data: 0.0001  max mem: 3767
+[17:30:27.197787] Epoch: [35]  [26/27]  eta: 0:00:00  lr: 0.000112  loss: 0.6465 (0.6541)  time: 0.7087  data: 0.0001  max mem: 3767
+[17:30:27.372234] Epoch: [35] Total time: 0:00:22 (0.8197 s / it)
+[17:30:27.372386] Averaged stats: lr: 0.000112  loss: 0.6465 (0.6541)
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:30:29.503158] Test:  [0/6]  eta: 0:00:12  loss: 0.7364 (0.7364)  acc1: 50.0000 (50.0000)  time: 2.1275  data: 1.4198  max mem: 3767
+[17:30:33.132500] Test:  [5/6]  eta: 0:00:00  loss: 0.7031 (0.7103)  acc1: 50.0000 (51.0417)  time: 0.9594  data: 0.2520  max mem: 3767
+[17:30:33.224248] Test: Total time: 0:00:05 (0.9749 s / it)
+[17:30:33.229895] * Acc@1 51.042 f1score 0.501 loss 0.710
+[17:30:33.230190] Accuracy of the network on the 96 val images: 51.0%  f1 0.501
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:30:36.228207] Test:  [0/6]  eta: 0:00:17  loss: 0.7027 (0.7027)  acc1: 43.7500 (43.7500)  time: 2.9956  data: 2.2731  max mem: 3767
+[17:30:39.881449] Test:  [5/6]  eta: 0:00:01  loss: 0.7056 (0.7099)  acc1: 43.7500 (43.7500)  time: 1.1080  data: 0.3790  max mem: 3767
+[17:30:40.003876] Test: Total time: 0:00:06 (1.1286 s / it)
+[17:30:40.006098] * Acc@1 43.750 f1score 0.412 loss 0.710
+[17:30:40.006280] Accuracy of the network on the 96 test images: 43.8%  f1 0.412
+[17:30:45.004441] Best F1: 0.562
+[17:30:45.365135] log_dir: experiments/stage2_finetune/harmonizer_vitb_128
+/home/miejo/Brain-Harmony/modules/harmonizer/stage2_finetune/engine_finetune.py:60: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast():
+[17:30:49.672669] Epoch: [36]  [ 0/27]  eta: 0:01:56  lr: 0.000111  loss: 0.6630 (0.6630)  time: 4.3065  data: 3.5471  max mem: 3767
+[17:31:03.886911] Epoch: [36]  [20/27]  eta: 0:00:06  lr: 0.000100  loss: 0.6501 (0.6553)  time: 0.7107  data: 0.0001  max mem: 3767
+[17:31:08.112203] Epoch: [36]  [26/27]  eta: 0:00:00  lr: 0.000097  loss: 0.6476 (0.6529)  time: 0.7086  data: 0.0001  max mem: 3767
+[17:31:08.231682] Epoch: [36] Total time: 0:00:22 (0.8469 s / it)
+[17:31:08.231781] Averaged stats: lr: 0.000097  loss: 0.6476 (0.6529)
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:31:10.952718] Test:  [0/6]  eta: 0:00:16  loss: 0.7413 (0.7413)  acc1: 50.0000 (50.0000)  time: 2.7190  data: 1.9659  max mem: 3767
+[17:31:14.489476] Test:  [5/6]  eta: 0:00:01  loss: 0.7021 (0.7100)  acc1: 50.0000 (50.0000)  time: 1.0425  data: 0.3279  max mem: 3767
+[17:31:14.598381] Test: Total time: 0:00:06 (1.0609 s / it)
+[17:31:14.605424] * Acc@1 50.000 f1score 0.492 loss 0.710
+[17:31:14.605756] Accuracy of the network on the 96 val images: 50.0%  f1 0.492
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:31:17.982877] Test:  [0/6]  eta: 0:00:20  loss: 0.7007 (0.7007)  acc1: 43.7500 (43.7500)  time: 3.3755  data: 2.6558  max mem: 3767
+[17:31:21.628946] Test:  [5/6]  eta: 0:00:01  loss: 0.7068 (0.7092)  acc1: 43.7500 (44.7917)  time: 1.1702  data: 0.4428  max mem: 3767
+[17:31:21.734109] Test: Total time: 0:00:07 (1.1879 s / it)
+[17:31:21.739611] * Acc@1 44.792 f1score 0.425 loss 0.709
+[17:31:21.739932] Accuracy of the network on the 96 test images: 44.8%  f1 0.425
+[17:31:30.530254] Best F1: 0.562
+[17:31:31.056769] log_dir: experiments/stage2_finetune/harmonizer_vitb_128
+/home/miejo/Brain-Harmony/modules/harmonizer/stage2_finetune/engine_finetune.py:60: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast():
+[17:31:34.332403] Epoch: [37]  [ 0/27]  eta: 0:01:28  lr: 0.000097  loss: 0.6647 (0.6647)  time: 3.2747  data: 2.5076  max mem: 3767
+[17:31:48.555958] Epoch: [37]  [20/27]  eta: 0:00:05  lr: 0.000087  loss: 0.6487 (0.6541)  time: 0.7111  data: 0.0001  max mem: 3767
+[17:31:52.782997] Epoch: [37]  [26/27]  eta: 0:00:00  lr: 0.000084  loss: 0.6480 (0.6519)  time: 0.7085  data: 0.0001  max mem: 3767
+[17:31:52.865129] Epoch: [37] Total time: 0:00:21 (0.8077 s / it)
+[17:31:52.865218] Averaged stats: lr: 0.000084  loss: 0.6480 (0.6519)
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:31:55.801776] Test:  [0/6]  eta: 0:00:17  loss: 0.7455 (0.7455)  acc1: 50.0000 (50.0000)  time: 2.9348  data: 2.2007  max mem: 3767
+[17:31:59.335994] Test:  [5/6]  eta: 0:00:01  loss: 0.7016 (0.7099)  acc1: 50.0000 (50.0000)  time: 1.0781  data: 0.3670  max mem: 3767
+[17:31:59.437062] Test: Total time: 0:00:06 (1.0951 s / it)
+[17:31:59.443887] * Acc@1 50.000 f1score 0.492 loss 0.710
+[17:31:59.444130] Accuracy of the network on the 96 val images: 50.0%  f1 0.492
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:32:02.098336] Test:  [0/6]  eta: 0:00:15  loss: 0.6991 (0.6991)  acc1: 43.7500 (43.7500)  time: 2.6525  data: 1.9381  max mem: 3767
+[17:32:05.747545] Test:  [5/6]  eta: 0:00:01  loss: 0.7079 (0.7087)  acc1: 43.7500 (45.8333)  time: 1.0502  data: 0.3232  max mem: 3767
+[17:32:05.853278] Test: Total time: 0:00:06 (1.0680 s / it)
+[17:32:05.857362] * Acc@1 45.833 f1score 0.439 loss 0.709
+[17:32:05.857616] Accuracy of the network on the 96 test images: 45.8%  f1 0.439
+[17:32:11.471279] Best F1: 0.562
+[17:32:11.631092] log_dir: experiments/stage2_finetune/harmonizer_vitb_128
+/home/miejo/Brain-Harmony/modules/harmonizer/stage2_finetune/engine_finetune.py:60: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast():
+[17:32:14.963455] Epoch: [38]  [ 0/27]  eta: 0:01:29  lr: 0.000084  loss: 0.6662 (0.6662)  time: 3.3313  data: 2.5793  max mem: 3767
+[17:32:29.200403] Epoch: [38]  [20/27]  eta: 0:00:05  lr: 0.000074  loss: 0.6481 (0.6532)  time: 0.7118  data: 0.0001  max mem: 3767
+[17:32:33.427873] Epoch: [38]  [26/27]  eta: 0:00:00  lr: 0.000071  loss: 0.6481 (0.6511)  time: 0.7089  data: 0.0001  max mem: 3767
+[17:32:33.516204] Epoch: [38] Total time: 0:00:21 (0.8106 s / it)
+[17:32:33.516374] Averaged stats: lr: 0.000071  loss: 0.6481 (0.6511)
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:32:36.172642] Test:  [0/6]  eta: 0:00:15  loss: 0.7488 (0.7488)  acc1: 50.0000 (50.0000)  time: 2.6528  data: 1.9216  max mem: 3767
+[17:32:39.709317] Test:  [5/6]  eta: 0:00:01  loss: 0.7008 (0.7098)  acc1: 50.0000 (51.0417)  time: 1.0315  data: 0.3205  max mem: 3767
+[17:32:39.803065] Test: Total time: 0:00:06 (1.0473 s / it)
+[17:32:39.807907] * Acc@1 51.042 f1score 0.504 loss 0.710
+[17:32:39.808172] Accuracy of the network on the 96 val images: 51.0%  f1 0.504
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:32:42.584212] Test:  [0/6]  eta: 0:00:16  loss: 0.6979 (0.6979)  acc1: 50.0000 (50.0000)  time: 2.7739  data: 2.0730  max mem: 3767
+[17:32:46.232189] Test:  [5/6]  eta: 0:00:01  loss: 0.7089 (0.7084)  acc1: 43.7500 (45.8333)  time: 1.0702  data: 0.3457  max mem: 3767
+[17:32:46.341199] Test: Total time: 0:00:06 (1.0886 s / it)
+[17:32:46.347987] * Acc@1 45.833 f1score 0.443 loss 0.708
+[17:32:46.348319] Accuracy of the network on the 96 test images: 45.8%  f1 0.443
+[17:32:51.203795] Best F1: 0.562
+[17:32:51.363823] log_dir: experiments/stage2_finetune/harmonizer_vitb_128
+/home/miejo/Brain-Harmony/modules/harmonizer/stage2_finetune/engine_finetune.py:60: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast():
+[17:32:55.712445] Epoch: [39]  [ 0/27]  eta: 0:01:57  lr: 0.000071  loss: 0.6674 (0.6674)  time: 4.3474  data: 3.5925  max mem: 3767
+[17:33:09.989648] Epoch: [39]  [20/27]  eta: 0:00:06  lr: 0.000062  loss: 0.6480 (0.6524)  time: 0.7138  data: 0.0001  max mem: 3767
+[17:33:14.224451] Epoch: [39]  [26/27]  eta: 0:00:00  lr: 0.000060  loss: 0.6480 (0.6504)  time: 0.7107  data: 0.0001  max mem: 3767
+[17:33:14.305288] Epoch: [39] Total time: 0:00:22 (0.8497 s / it)
+[17:33:14.305373] Averaged stats: lr: 0.000060  loss: 0.6480 (0.6504)
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:33:16.712598] Test:  [0/6]  eta: 0:00:14  loss: 0.7518 (0.7518)  acc1: 50.0000 (50.0000)  time: 2.4050  data: 1.6983  max mem: 3767
+[17:33:20.252234] Test:  [5/6]  eta: 0:00:00  loss: 0.7007 (0.7099)  acc1: 50.0000 (50.0000)  time: 0.9907  data: 0.2832  max mem: 3767
+[17:33:20.326692] Test: Total time: 0:00:06 (1.0033 s / it)
+[17:33:20.328771] * Acc@1 50.000 f1score 0.495 loss 0.710
+[17:33:20.328933] Accuracy of the network on the 96 val images: 50.0%  f1 0.495
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:33:23.076443] Test:  [0/6]  eta: 0:00:16  loss: 0.6969 (0.6969)  acc1: 56.2500 (56.2500)  time: 2.7461  data: 2.0265  max mem: 3767
+[17:33:26.726133] Test:  [5/6]  eta: 0:00:01  loss: 0.7096 (0.7081)  acc1: 43.7500 (45.8333)  time: 1.0659  data: 0.3379  max mem: 3767
+[17:33:26.848029] Test: Total time: 0:00:06 (1.0864 s / it)
+[17:33:26.854692] * Acc@1 45.833 f1score 0.447 loss 0.708
+[17:33:26.855018] Accuracy of the network on the 96 test images: 45.8%  f1 0.447
+[17:33:31.114522] Best F1: 0.562
+[17:33:31.516134] log_dir: experiments/stage2_finetune/harmonizer_vitb_128
+/home/miejo/Brain-Harmony/modules/harmonizer/stage2_finetune/engine_finetune.py:60: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast():
+[17:33:36.352044] Epoch: [40]  [ 0/27]  eta: 0:02:10  lr: 0.000059  loss: 0.6684 (0.6684)  time: 4.8349  data: 4.0577  max mem: 3767
+[17:33:50.597840] Epoch: [40]  [20/27]  eta: 0:00:06  lr: 0.000051  loss: 0.6477 (0.6517)  time: 0.7123  data: 0.0002  max mem: 3767
+[17:33:54.824766] Epoch: [40]  [26/27]  eta: 0:00:00  lr: 0.000049  loss: 0.6477 (0.6498)  time: 0.7097  data: 0.0001  max mem: 3767
+[17:33:54.911517] Epoch: [40] Total time: 0:00:23 (0.8665 s / it)
+[17:33:54.911639] Averaged stats: lr: 0.000049  loss: 0.6477 (0.6498)
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:33:57.984688] Test:  [0/6]  eta: 0:00:18  loss: 0.7540 (0.7540)  acc1: 50.0000 (50.0000)  time: 3.0706  data: 2.3132  max mem: 3767
+[17:34:01.522247] Test:  [5/6]  eta: 0:00:01  loss: 0.7003 (0.7098)  acc1: 50.0000 (50.0000)  time: 1.1013  data: 0.3857  max mem: 3767
+[17:34:01.631405] Test: Total time: 0:00:06 (1.1197 s / it)
+[17:34:01.637085] * Acc@1 50.000 f1score 0.495 loss 0.710
+[17:34:01.637339] Accuracy of the network on the 96 val images: 50.0%  f1 0.495
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:34:04.690703] Test:  [0/6]  eta: 0:00:18  loss: 0.6961 (0.6961)  acc1: 56.2500 (56.2500)  time: 3.0512  data: 2.3414  max mem: 3767
+[17:34:08.337755] Test:  [5/6]  eta: 0:00:01  loss: 0.7104 (0.7080)  acc1: 43.7500 (45.8333)  time: 1.1163  data: 0.3904  max mem: 3767
+[17:34:08.492545] Test: Total time: 0:00:06 (1.1423 s / it)
+[17:34:08.495042] * Acc@1 45.833 f1score 0.447 loss 0.708
+[17:34:08.495362] Accuracy of the network on the 96 test images: 45.8%  f1 0.447
+[17:34:14.315021] Best F1: 0.562
+[17:34:14.428308] log_dir: experiments/stage2_finetune/harmonizer_vitb_128
+/home/miejo/Brain-Harmony/modules/harmonizer/stage2_finetune/engine_finetune.py:60: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast():
+[17:34:17.785006] Epoch: [41]  [ 0/27]  eta: 0:01:30  lr: 0.000049  loss: 0.6692 (0.6692)  time: 3.3554  data: 2.5847  max mem: 3767
+[17:34:32.032241] Epoch: [41]  [20/27]  eta: 0:00:05  lr: 0.000041  loss: 0.6474 (0.6512)  time: 0.7123  data: 0.0001  max mem: 3767
+[17:34:36.260412] Epoch: [41]  [26/27]  eta: 0:00:00  lr: 0.000039  loss: 0.6475 (0.6494)  time: 0.7095  data: 0.0001  max mem: 3767
+[17:34:36.366545] Epoch: [41] Total time: 0:00:21 (0.8125 s / it)
+[17:34:36.366723] Averaged stats: lr: 0.000039  loss: 0.6475 (0.6494)
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:34:38.909567] Test:  [0/6]  eta: 0:00:15  loss: 0.7560 (0.7560)  acc1: 50.0000 (50.0000)  time: 2.5395  data: 1.7751  max mem: 3767
+[17:34:42.445045] Test:  [5/6]  eta: 0:00:01  loss: 0.7002 (0.7099)  acc1: 50.0000 (50.0000)  time: 1.0124  data: 0.2960  max mem: 3767
+[17:34:42.539062] Test: Total time: 0:00:06 (1.0283 s / it)
+[17:34:42.544630] * Acc@1 50.000 f1score 0.495 loss 0.710
+[17:34:42.544875] Accuracy of the network on the 96 val images: 50.0%  f1 0.495
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:34:45.196103] Test:  [0/6]  eta: 0:00:15  loss: 0.6956 (0.6956)  acc1: 56.2500 (56.2500)  time: 2.6493  data: 1.9309  max mem: 3767
+[17:34:48.846746] Test:  [5/6]  eta: 0:00:01  loss: 0.7110 (0.7079)  acc1: 43.7500 (45.8333)  time: 1.0499  data: 0.3219  max mem: 3767
+[17:34:48.947120] Test: Total time: 0:00:06 (1.0668 s / it)
+[17:34:48.950607] * Acc@1 45.833 f1score 0.447 loss 0.708
+[17:34:48.950853] Accuracy of the network on the 96 test images: 45.8%  f1 0.447
+[17:34:54.190270] Best F1: 0.562
+[17:34:54.579159] log_dir: experiments/stage2_finetune/harmonizer_vitb_128
+/home/miejo/Brain-Harmony/modules/harmonizer/stage2_finetune/engine_finetune.py:60: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast():
+[17:34:57.419228] Epoch: [42]  [ 0/27]  eta: 0:01:16  lr: 0.000039  loss: 0.6699 (0.6699)  time: 2.8391  data: 2.0746  max mem: 3767
+[17:35:11.652896] Epoch: [42]  [20/27]  eta: 0:00:05  lr: 0.000032  loss: 0.6471 (0.6507)  time: 0.7117  data: 0.0001  max mem: 3767
+[17:35:15.887276] Epoch: [42]  [26/27]  eta: 0:00:00  lr: 0.000031  loss: 0.6479 (0.6490)  time: 0.7091  data: 0.0001  max mem: 3767
+[17:35:16.021164] Epoch: [42] Total time: 0:00:21 (0.7941 s / it)
+[17:35:16.021324] Averaged stats: lr: 0.000031  loss: 0.6479 (0.6490)
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:35:18.963173] Test:  [0/6]  eta: 0:00:17  loss: 0.7575 (0.7575)  acc1: 50.0000 (50.0000)  time: 2.9384  data: 2.1925  max mem: 3767
+[17:35:22.501412] Test:  [5/6]  eta: 0:00:01  loss: 0.7001 (0.7099)  acc1: 50.0000 (50.0000)  time: 1.0793  data: 0.3656  max mem: 3767
+[17:35:22.574672] Test: Total time: 0:00:06 (1.0918 s / it)
+[17:35:22.576764] * Acc@1 50.000 f1score 0.495 loss 0.710
+[17:35:22.576920] Accuracy of the network on the 96 val images: 50.0%  f1 0.495
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:35:25.034161] Test:  [0/6]  eta: 0:00:14  loss: 0.6952 (0.6952)  acc1: 56.2500 (56.2500)  time: 2.4558  data: 1.7534  max mem: 3767
+[17:35:28.688375] Test:  [5/6]  eta: 0:00:01  loss: 0.7114 (0.7078)  acc1: 43.7500 (45.8333)  time: 1.0182  data: 0.2925  max mem: 3767
+[17:35:28.765130] Test: Total time: 0:00:06 (1.0313 s / it)
+[17:35:28.767269] * Acc@1 45.833 f1score 0.447 loss 0.708
+[17:35:28.767447] Accuracy of the network on the 96 test images: 45.8%  f1 0.447
+[17:35:34.138098] Best F1: 0.562
+[17:35:34.483102] log_dir: experiments/stage2_finetune/harmonizer_vitb_128
+/home/miejo/Brain-Harmony/modules/harmonizer/stage2_finetune/engine_finetune.py:60: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast():
+[17:35:37.278026] Epoch: [43]  [ 0/27]  eta: 0:01:15  lr: 0.000030  loss: 0.6705 (0.6705)  time: 2.7941  data: 2.0180  max mem: 3767
+[17:35:52.983712] Epoch: [43]  [20/27]  eta: 0:00:06  lr: 0.000024  loss: 0.6467 (0.6503)  time: 0.7852  data: 0.0719  max mem: 3767
+[17:35:57.220565] Epoch: [43]  [26/27]  eta: 0:00:00  lr: 0.000023  loss: 0.6477 (0.6486)  time: 0.7116  data: 0.0001  max mem: 3767
+[17:35:57.309680] Epoch: [43] Total time: 0:00:22 (0.8454 s / it)
+[17:35:57.309774] Averaged stats: lr: 0.000023  loss: 0.6477 (0.6486)
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:35:59.639854] Test:  [0/6]  eta: 0:00:13  loss: 0.7587 (0.7587)  acc1: 50.0000 (50.0000)  time: 2.3283  data: 1.6209  max mem: 3767
+[17:36:03.179675] Test:  [5/6]  eta: 0:00:00  loss: 0.6999 (0.7099)  acc1: 50.0000 (50.0000)  time: 0.9779  data: 0.2703  max mem: 3767
+[17:36:03.259183] Test: Total time: 0:00:05 (0.9914 s / it)
+[17:36:03.261265] * Acc@1 50.000 f1score 0.495 loss 0.710
+[17:36:03.261437] Accuracy of the network on the 96 val images: 50.0%  f1 0.495
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:36:05.734730] Test:  [0/6]  eta: 0:00:14  loss: 0.6948 (0.6948)  acc1: 56.2500 (56.2500)  time: 2.4720  data: 1.7587  max mem: 3767
+[17:36:09.386809] Test:  [5/6]  eta: 0:00:01  loss: 0.7118 (0.7077)  acc1: 43.7500 (45.8333)  time: 1.0206  data: 0.2933  max mem: 3767
+[17:36:09.483706] Test: Total time: 0:00:06 (1.0369 s / it)
+[17:36:09.490333] * Acc@1 45.833 f1score 0.447 loss 0.708
+[17:36:09.490555] Accuracy of the network on the 96 test images: 45.8%  f1 0.447
+[17:36:14.071078] Best F1: 0.562
+[17:36:14.300136] log_dir: experiments/stage2_finetune/harmonizer_vitb_128
+/home/miejo/Brain-Harmony/modules/harmonizer/stage2_finetune/engine_finetune.py:60: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast():
+[17:36:17.312089] Epoch: [44]  [ 0/27]  eta: 0:01:21  lr: 0.000023  loss: 0.6709 (0.6709)  time: 3.0111  data: 2.2610  max mem: 3767
+[17:36:31.583231] Epoch: [44]  [20/27]  eta: 0:00:05  lr: 0.000018  loss: 0.6464 (0.6500)  time: 0.7135  data: 0.0001  max mem: 3767
+[17:36:35.823846] Epoch: [44]  [26/27]  eta: 0:00:00  lr: 0.000016  loss: 0.6471 (0.6484)  time: 0.7109  data: 0.0001  max mem: 3767
+[17:36:35.934924] Epoch: [44] Total time: 0:00:21 (0.8013 s / it)
+[17:36:35.935058] Averaged stats: lr: 0.000016  loss: 0.6471 (0.6484)
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:36:38.831175] Test:  [0/6]  eta: 0:00:17  loss: 0.7597 (0.7597)  acc1: 50.0000 (50.0000)  time: 2.8935  data: 2.1429  max mem: 3767
+[17:36:42.373519] Test:  [5/6]  eta: 0:00:01  loss: 0.6998 (0.7100)  acc1: 50.0000 (50.0000)  time: 1.0725  data: 0.3573  max mem: 3767
+[17:36:42.469237] Test: Total time: 0:00:06 (1.0887 s / it)
+[17:36:42.472306] * Acc@1 50.000 f1score 0.495 loss 0.710
+[17:36:42.472517] Accuracy of the network on the 96 val images: 50.0%  f1 0.495
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:36:45.012702] Test:  [0/6]  eta: 0:00:15  loss: 0.6945 (0.6945)  acc1: 56.2500 (56.2500)  time: 2.5381  data: 1.8042  max mem: 3767
+[17:36:48.667346] Test:  [5/6]  eta: 0:00:01  loss: 0.7121 (0.7077)  acc1: 43.7500 (45.8333)  time: 1.0320  data: 0.3008  max mem: 3767
+[17:36:48.746364] Test: Total time: 0:00:06 (1.0454 s / it)
+[17:36:48.748675] * Acc@1 45.833 f1score 0.447 loss 0.708
+[17:36:48.748848] Accuracy of the network on the 96 test images: 45.8%  f1 0.447
+[17:36:54.447336] Best F1: 0.562
+[17:36:54.561794] log_dir: experiments/stage2_finetune/harmonizer_vitb_128
+/home/miejo/Brain-Harmony/modules/harmonizer/stage2_finetune/engine_finetune.py:60: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast():
+[17:36:58.457866] Epoch: [45]  [ 0/27]  eta: 0:01:45  lr: 0.000016  loss: 0.6713 (0.6713)  time: 3.8948  data: 3.1480  max mem: 3767
+[17:37:12.723596] Epoch: [45]  [20/27]  eta: 0:00:06  lr: 0.000012  loss: 0.6462 (0.6497)  time: 0.7133  data: 0.0001  max mem: 3767
+[17:37:16.962099] Epoch: [45]  [26/27]  eta: 0:00:00  lr: 0.000011  loss: 0.6466 (0.6482)  time: 0.7106  data: 0.0001  max mem: 3767
+[17:37:17.084249] Epoch: [45] Total time: 0:00:22 (0.8342 s / it)
+[17:37:17.084391] Averaged stats: lr: 0.000011  loss: 0.6466 (0.6482)
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:37:19.646057] Test:  [0/6]  eta: 0:00:15  loss: 0.7605 (0.7605)  acc1: 50.0000 (50.0000)  time: 2.5591  data: 1.8231  max mem: 3767
+[17:37:23.184278] Test:  [5/6]  eta: 0:00:01  loss: 0.6997 (0.7100)  acc1: 50.0000 (50.0000)  time: 1.0161  data: 0.3040  max mem: 3767
+[17:37:23.270155] Test: Total time: 0:00:06 (1.0307 s / it)
+[17:37:23.273505] * Acc@1 50.000 f1score 0.495 loss 0.710
+[17:37:23.273725] Accuracy of the network on the 96 val images: 50.0%  f1 0.495
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:37:26.019130] Test:  [0/6]  eta: 0:00:16  loss: 0.6942 (0.6942)  acc1: 56.2500 (56.2500)  time: 2.7438  data: 2.0193  max mem: 3767
+[17:37:29.669708] Test:  [5/6]  eta: 0:00:01  loss: 0.7123 (0.7076)  acc1: 43.7500 (45.8333)  time: 1.0656  data: 0.3367  max mem: 3767
+[17:37:29.741352] Test: Total time: 0:00:06 (1.0778 s / it)
+[17:37:29.744682] * Acc@1 45.833 f1score 0.447 loss 0.708
+[17:37:29.744884] Accuracy of the network on the 96 test images: 45.8%  f1 0.447
+[17:37:35.511657] Best F1: 0.562
+[17:37:35.610883] log_dir: experiments/stage2_finetune/harmonizer_vitb_128
+/home/miejo/Brain-Harmony/modules/harmonizer/stage2_finetune/engine_finetune.py:60: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast():
+[17:37:40.499071] Epoch: [46]  [ 0/27]  eta: 0:02:11  lr: 0.000011  loss: 0.6716 (0.6716)  time: 4.8874  data: 4.1076  max mem: 3767
+[17:37:54.745974] Epoch: [46]  [20/27]  eta: 0:00:06  lr: 0.000007  loss: 0.6460 (0.6495)  time: 0.7123  data: 0.0001  max mem: 3767
+[17:37:58.978080] Epoch: [46]  [26/27]  eta: 0:00:00  lr: 0.000007  loss: 0.6462 (0.6480)  time: 0.7100  data: 0.0001  max mem: 3767
+[17:37:59.063813] Epoch: [46] Total time: 0:00:23 (0.8686 s / it)
+[17:37:59.063927] Averaged stats: lr: 0.000007  loss: 0.6462 (0.6480)
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:38:01.934312] Test:  [0/6]  eta: 0:00:17  loss: 0.7610 (0.7610)  acc1: 50.0000 (50.0000)  time: 2.8679  data: 2.1097  max mem: 3767
+[17:38:05.472356] Test:  [5/6]  eta: 0:00:01  loss: 0.6996 (0.7100)  acc1: 50.0000 (50.0000)  time: 1.0675  data: 0.3518  max mem: 3767
+[17:38:05.575192] Test: Total time: 0:00:06 (1.0849 s / it)
+[17:38:05.581357] * Acc@1 50.000 f1score 0.495 loss 0.710
+[17:38:05.581742] Accuracy of the network on the 96 val images: 50.0%  f1 0.495
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:38:08.572269] Test:  [0/6]  eta: 0:00:17  loss: 0.6942 (0.6942)  acc1: 56.2500 (56.2500)  time: 2.9886  data: 2.2658  max mem: 3767
+[17:38:12.224301] Test:  [5/6]  eta: 0:00:01  loss: 0.7126 (0.7076)  acc1: 43.7500 (45.8333)  time: 1.1066  data: 0.3778  max mem: 3767
+[17:38:12.311363] Test: Total time: 0:00:06 (1.1214 s / it)
+[17:38:12.316374] * Acc@1 45.833 f1score 0.447 loss 0.708
+[17:38:12.316679] Accuracy of the network on the 96 test images: 45.8%  f1 0.447
+[17:38:19.811108] Best F1: 0.562
+[17:38:19.948730] log_dir: experiments/stage2_finetune/harmonizer_vitb_128
+/home/miejo/Brain-Harmony/modules/harmonizer/stage2_finetune/engine_finetune.py:60: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast():
+[17:38:24.053352] Epoch: [47]  [ 0/27]  eta: 0:01:50  lr: 0.000006  loss: 0.6718 (0.6718)  time: 4.1030  data: 3.3222  max mem: 3767
+[17:38:38.292425] Epoch: [47]  [20/27]  eta: 0:00:06  lr: 0.000004  loss: 0.6458 (0.6494)  time: 0.7119  data: 0.0001  max mem: 3767
+[17:38:42.524489] Epoch: [47]  [26/27]  eta: 0:00:00  lr: 0.000004  loss: 0.6459 (0.6479)  time: 0.7095  data: 0.0001  max mem: 3767
+[17:38:42.660917] Epoch: [47] Total time: 0:00:22 (0.8412 s / it)
+[17:38:42.661015] Averaged stats: lr: 0.000004  loss: 0.6459 (0.6479)
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:38:45.492243] Test:  [0/6]  eta: 0:00:16  loss: 0.7615 (0.7615)  acc1: 50.0000 (50.0000)  time: 2.8288  data: 2.0659  max mem: 3767
+[17:38:49.026499] Test:  [5/6]  eta: 0:00:01  loss: 0.6996 (0.7101)  acc1: 50.0000 (50.0000)  time: 1.0604  data: 0.3445  max mem: 3767
+[17:38:49.112761] Test: Total time: 0:00:06 (1.0750 s / it)
+[17:38:49.119077] * Acc@1 50.000 f1score 0.495 loss 0.710
+[17:38:49.119305] Accuracy of the network on the 96 val images: 50.0%  f1 0.495
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:38:51.182793] Test:  [0/6]  eta: 0:00:12  loss: 0.6941 (0.6941)  acc1: 56.2500 (56.2500)  time: 2.0615  data: 1.3828  max mem: 3767
+[17:38:54.836514] Test:  [5/6]  eta: 0:00:00  loss: 0.7127 (0.7076)  acc1: 43.7500 (45.8333)  time: 0.9524  data: 0.2306  max mem: 3767
+[17:38:54.936752] Test: Total time: 0:00:05 (0.9694 s / it)
+[17:38:54.940276] * Acc@1 45.833 f1score 0.447 loss 0.708
+[17:38:54.940546] Accuracy of the network on the 96 test images: 45.8%  f1 0.447
+[17:39:02.033938] Best F1: 0.562
+[17:39:02.206327] log_dir: experiments/stage2_finetune/harmonizer_vitb_128
+/home/miejo/Brain-Harmony/modules/harmonizer/stage2_finetune/engine_finetune.py:60: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast():
+[17:39:05.166509] Epoch: [48]  [ 0/27]  eta: 0:01:19  lr: 0.000003  loss: 0.6719 (0.6719)  time: 2.9589  data: 2.2068  max mem: 3767
+[17:39:19.850936] Epoch: [48]  [20/27]  eta: 0:00:05  lr: 0.000002  loss: 0.6457 (0.6493)  time: 0.7342  data: 0.0207  max mem: 3767
+[17:39:24.085502] Epoch: [48]  [26/27]  eta: 0:00:00  lr: 0.000002  loss: 0.6458 (0.6478)  time: 0.7101  data: 0.0001  max mem: 3767
+[17:39:24.236743] Epoch: [48] Total time: 0:00:22 (0.8159 s / it)
+[17:39:24.236906] Averaged stats: lr: 0.000002  loss: 0.6458 (0.6478)
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:39:27.163073] Test:  [0/6]  eta: 0:00:17  loss: 0.7616 (0.7616)  acc1: 50.0000 (50.0000)  time: 2.9230  data: 2.1930  max mem: 3767
+[17:39:30.701835] Test:  [5/6]  eta: 0:00:01  loss: 0.6996 (0.7100)  acc1: 50.0000 (50.0000)  time: 1.0768  data: 0.3657  max mem: 3767
+[17:39:30.802708] Test: Total time: 0:00:06 (1.0939 s / it)
+[17:39:30.805407] * Acc@1 50.000 f1score 0.495 loss 0.710
+[17:39:30.805607] Accuracy of the network on the 96 val images: 50.0%  f1 0.495
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:39:33.099688] Test:  [0/6]  eta: 0:00:13  loss: 0.6940 (0.6940)  acc1: 56.2500 (56.2500)  time: 2.2907  data: 1.6150  max mem: 3767
+[17:39:36.914057] Test:  [5/6]  eta: 0:00:01  loss: 0.7128 (0.7076)  acc1: 43.7500 (45.8333)  time: 1.0174  data: 0.2959  max mem: 3767
+[17:39:37.011396] Test: Total time: 0:00:06 (1.0342 s / it)
+[17:39:37.014558] * Acc@1 45.833 f1score 0.447 loss 0.708
+[17:39:37.014772] Accuracy of the network on the 96 test images: 45.8%  f1 0.447
+[17:39:41.153865] Best F1: 0.562
+[17:39:41.485528] log_dir: experiments/stage2_finetune/harmonizer_vitb_128
+/home/miejo/Brain-Harmony/modules/harmonizer/stage2_finetune/engine_finetune.py:60: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast():
+[17:39:45.996048] Epoch: [49]  [ 0/27]  eta: 0:02:01  lr: 0.000002  loss: 0.6720 (0.6720)  time: 4.5090  data: 3.7297  max mem: 3767
+[17:40:00.256735] Epoch: [49]  [20/27]  eta: 0:00:06  lr: 0.000001  loss: 0.6456 (0.6493)  time: 0.7130  data: 0.0001  max mem: 3767
+[17:40:04.493375] Epoch: [49]  [26/27]  eta: 0:00:00  lr: 0.000001  loss: 0.6457 (0.6478)  time: 0.7107  data: 0.0001  max mem: 3767
+[17:40:04.632511] Epoch: [49] Total time: 0:00:23 (0.8573 s / it)
+[17:40:04.632687] Averaged stats: lr: 0.000001  loss: 0.6457 (0.6478)
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:40:06.930531] Test:  [0/6]  eta: 0:00:13  loss: 0.7617 (0.7617)  acc1: 50.0000 (50.0000)  time: 2.2945  data: 1.5868  max mem: 3767
+[17:40:10.476156] Test:  [5/6]  eta: 0:00:00  loss: 0.6996 (0.7100)  acc1: 50.0000 (50.0000)  time: 0.9732  data: 0.2647  max mem: 3767
+[17:40:10.567780] Test: Total time: 0:00:05 (0.9888 s / it)
+[17:40:10.570466] * Acc@1 50.000 f1score 0.495 loss 0.710
+[17:40:10.570661] Accuracy of the network on the 96 val images: 50.0%  f1 0.495
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/torch/utils/data/dataloader.py:617: UserWarning: This DataLoader will create 10 worker processes in total. Our suggested max number of worker in current system is 8, which is smaller than what this DataLoader is going to create. Please be aware that excessive worker creation might get DataLoader running slow or even freeze, lower the worker number to avoid potential slowness/freeze if necessary.
+  warnings.warn(
+[17:40:14.089662] Test:  [0/6]  eta: 0:00:21  loss: 0.6939 (0.6939)  acc1: 56.2500 (56.2500)  time: 3.5174  data: 2.7969  max mem: 3767
+[17:40:17.743429] Test:  [5/6]  eta: 0:00:01  loss: 0.7128 (0.7076)  acc1: 43.7500 (45.8333)  time: 1.1951  data: 0.4663  max mem: 3767
+[17:40:17.828323] Test: Total time: 0:00:07 (1.2095 s / it)
+[17:40:17.830676] * Acc@1 45.833 f1score 0.447 loss 0.708
+[17:40:17.830882] Accuracy of the network on the 96 test images: 45.8%  f1 0.447
+[17:40:21.825799] Best F1: 0.562
+[17:40:21.995733] Training time 0:36:49
+[17:40:28.991705] Resume checkpoint experiments/stage2_finetune/harmonizer_vitb_128/checkpoint-best.pth
+[17:40:28.993019] With optim & sched!
+[17:40:31.598890] Test:  [0/6]  eta: 0:00:15  loss: 0.7005 (0.7005)  acc1: 50.0000 (50.0000)  time: 2.5985  data: 1.8777  max mem: 3767
+[17:40:35.235048] Test:  [5/6]  eta: 0:00:01  loss: 0.7147 (0.7114)  acc1: 37.5000 (44.7917)  time: 1.0390  data: 0.3132  max mem: 3767
+[17:40:35.341763] Test: Total time: 0:00:06 (1.0571 s / it)
+[17:40:35.347580] * Acc@1 44.792 f1score 0.448 loss 0.711
+[17:40:35.347769] Accuracy of the network on the 96 test images: 44.8%  f1 0.448

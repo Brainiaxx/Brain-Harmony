@@ -1,0 +1,67 @@
+Running on cn18.hpc.itu.dk:
+Activating Environment
+Run finetuning
+Model size: base (b)
+Number of latent tokens: 128
+Dataset: AbideI
+Split seed: 173
+Not using distributed mode
+[17:42:32.929058] job dir: /home/miejo/Brain-Harmony/modules/harmonizer/stage2_finetune
+[17:42:32.929149] Namespace(batch_size=16,
+epochs=50,
+accum_iter=1,
+model='vit_base_patch16',
+input_size=224,
+drop_path=0.1,
+clip_grad=None,
+weight_decay=0.05,
+lr=0.0005,
+blr=0.001,
+layer_decay=0.65,
+min_lr=1e-06,
+warmup_epochs=5,
+color_jitter=None,
+aa='rand-m9-mstd0.5-inc1',
+smoothing=0.1,
+reprob=0.25,
+remode='pixel',
+recount=1,
+resplit=False,
+mixup=0,
+cutmix=0,
+cutmix_minmax=None,
+mixup_prob=1.0,
+mixup_switch_prob=0.5,
+mixup_mode='batch',
+finetune='checkpoints/harmonizer/model.pth',
+global_pool=True,
+encoders_freeze=True,
+data_path='/datasets01/imagenet_full_size/061417/',
+nb_classes=2,
+output_dir='experiments/stage2_finetune/harmonizer_vitb_128',
+log_dir='experiments/stage2_finetune/harmonizer_vitb_128',
+device='cuda',
+seed=0,
+resume='',
+start_epoch=0,
+eval=False,
+dist_eval=True,
+num_workers=10,
+pin_mem=True,
+world_size=1,
+local_rank=-1,
+dist_on_itp=False,
+dist_url='env://',
+dataset_name='AbideI',
+split_seed='173',
+distributed=False)
+Traceback (most recent call last):
+  File "/home/miejo/Brain-Harmony/modules/harmonizer/stage2_finetune/main_finetune.py", line 619, in <module>
+    main(args)
+  File "/home/miejo/Brain-Harmony/modules/harmonizer/stage2_finetune/main_finetune.py", line 289, in main
+    dataset_train = GenerateEmbedDataset_downstream(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/miejo/Brain-Harmony/datasets/datasets.py", line 812, in __init__
+    with open(splits_file, "r") as f:
+         ^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/miejo/Brain-Harmony/data/abide_i/processed/data_splits_seed173.json'
