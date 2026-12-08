@@ -5,6 +5,7 @@ from sklearn.model_selection import train_test_split
 
 RAW_DIR = "./data/raw"
 PROCESSED_DIR = "./data/processed"
+SEED = 42
 
 def main():
     pheno_path = os.path.join(RAW_DIR, "ABIDE_Phenotype.csv")
@@ -35,14 +36,14 @@ def main():
             })
 
     labels = [s['label'] for s in valid_subjects]
-    train_val, test = train_test_split(valid_subjects, test_size=0.15, stratify=labels, random_state=42)
+    train_val, test = train_test_split(valid_subjects, test_size=0.15, stratify=labels, random_state=SEED)
     
     train_val_labels = [s['label'] for s in train_val]
-    train, val = train_test_split(train_val, test_size=0.176, stratify=train_val_labels, random_state=42)
+    train, val = train_test_split(train_val, test_size=0.176, stratify=train_val_labels, random_state=SEED)
 
     splits = {"train": train, "val": val, "test": test}
     
-    out_path = os.path.join(PROCESSED_DIR, "data_splits_seed0.json")
+    out_path = os.path.join(PROCESSED_DIR, f"data_splits_seed{SEED}.json")
     with open(out_path, 'w') as f: json.dump(splits, f, indent=2)
 
 if __name__ == "__main__":
