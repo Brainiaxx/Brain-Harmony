@@ -15,7 +15,8 @@ block average is the same cropped volume, just coarser. Embeddings are the
 files written by stage 0, one npz per subject.
 
 The penalty is chosen by five-fold cross-validation inside the training
-split. The split is the existing file data_splits_seed<seed>.json.
+split. The split is data/processed/data_splits_seed<seed>.json, the same
+directory as the preprocessed fMRI and T1.
 
 Run from the repo root:
 
@@ -255,8 +256,8 @@ def main():
         default="fmri",
     )
     parser.add_argument("--seed", type=int, default=0)
-    parser.add_argument("--fmri-dir", type=Path, default=Path("data/abide_i/processed/fmri"))
-    parser.add_argument("--t1-dir", type=Path, default=Path("data/abide_i/processed/t1"))
+    parser.add_argument("--fmri-dir", type=Path, default=Path("data/processed/fmri"))
+    parser.add_argument("--t1-dir", type=Path, default=Path("data/processed/t1"))
     parser.add_argument(
         "--embed-dir",
         type=Path,
@@ -265,7 +266,7 @@ def main():
     parser.add_argument(
         "--processed-dir",
         type=Path,
-        default=Path("data/abide_i/processed"),
+        default=Path("data/processed"),
     )
     parser.add_argument(
         "--splits",
