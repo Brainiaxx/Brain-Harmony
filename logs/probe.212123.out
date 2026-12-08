@@ -1,0 +1,337 @@
+Running on cn16.hpc.itu.dk:
+=== stage=fmri seed=0 ===
+stage: fmri
+seed: 0
+split: data/processed/data_splits_seed0.json
+features: 79800
+labels after converting DX_GROUP 1/2 to 0/1: [0, 1]
+train balance: class0=220 class1=224
+empty regions per subject: min=0 median=0 max=56
+time points per subject: min=78 median=176 max=296
+
+penalty chosen by 5-fold accuracy inside the training split:
+  C=0.001  train_cv acc=0.718  <-- used
+  C=0.01  train_cv acc=0.714
+  C=0.1  train_cv acc=0.714
+  C=1  train_cv acc=0.716
+  C=10  train_cv acc=0.716
+
+train_cv n=444  acc=0.718  (this is the training number to read)
+val      n= 96  acc=0.750  balanced=0.751  macro_f1=0.750  majority=0.510
+test     n= 96  acc=0.708  balanced=0.708  macro_f1=0.708  majority=0.500
+
+The correlations predict the diagnosis on held-out people, so the time series contain it and the embedding average is the step that loses it.
+wrote experiments/probes/fmri_seed0.json
+
+=== stage=t1 seed=0 ===
+stage: t1
+seed: 0
+split: data/processed/data_splits_seed0.json
+features: 9600
+labels after converting DX_GROUP 1/2 to 0/1: [0, 1]
+train balance: class0=220 class1=224
+
+penalty chosen by 5-fold accuracy inside the training split:
+  C=0.001  train_cv acc=0.574  <-- used
+  C=0.01  train_cv acc=0.568
+  C=0.1  train_cv acc=0.568
+  C=1  train_cv acc=0.568
+  C=10  train_cv acc=0.563
+
+train_cv n=444  acc=0.574  (this is the training number to read)
+val      n= 96  acc=0.635  balanced=0.635  macro_f1=0.635  majority=0.510
+test     n= 96  acc=0.500  balanced=0.500  macro_f1=0.500  majority=0.500
+
+Cross-validation and the test set stay near chance, so the cropped T1 does not carry a usable diagnosis signal.
+wrote experiments/probes/t1_seed0.json
+
+=== stage=fmri_embed seed=0 ===
+stage: fmri_embed
+seed: 0
+split: data/processed/data_splits_seed0.json
+features: 768
+labels after converting DX_GROUP 1/2 to 0/1: [0, 1]
+train balance: class0=220 class1=224
+
+penalty chosen by 5-fold accuracy inside the training split:
+  C=0.001  train_cv acc=0.491
+  C=0.01  train_cv acc=0.495  <-- used
+  C=0.1  train_cv acc=0.464
+  C=1  train_cv acc=0.477
+  C=10  train_cv acc=0.479
+
+train_cv n=444  acc=0.495  (this is the training number to read)
+val      n= 96  acc=0.510  balanced=0.510  macro_f1=0.509  majority=0.510
+test     n= 96  acc=0.521  balanced=0.521  macro_f1=0.521  majority=0.500
+
+Cross-validation and the test set stay near chance, so the fMRI encoder tokens do not carry a usable diagnosis signal.
+wrote experiments/probes/fmri_embed_seed0.json
+
+=== stage=t1_embed seed=0 ===
+stage: t1_embed
+seed: 0
+split: data/processed/data_splits_seed0.json
+features: 768
+labels after converting DX_GROUP 1/2 to 0/1: [0, 1]
+train balance: class0=220 class1=224
+
+penalty chosen by 5-fold accuracy inside the training split:
+  C=0.001  train_cv acc=0.493
+  C=0.01  train_cv acc=0.487
+  C=0.1  train_cv acc=0.489
+  C=1  train_cv acc=0.493
+  C=10  train_cv acc=0.505  <-- used
+
+train_cv n=444  acc=0.505  (this is the training number to read)
+val      n= 96  acc=0.531  balanced=0.534  macro_f1=0.525  majority=0.510
+test     n= 96  acc=0.510  balanced=0.510  macro_f1=0.510  majority=0.500
+
+Cross-validation and the test set stay near chance, so the T1 encoder tokens do not carry a usable diagnosis signal.
+wrote experiments/probes/t1_embed_seed0.json
+
+=== stage=joint seed=0 ===
+stage: joint
+seed: 0
+split: data/processed/data_splits_seed0.json
+features: 1536
+labels after converting DX_GROUP 1/2 to 0/1: [0, 1]
+train balance: class0=220 class1=224
+
+penalty chosen by 5-fold accuracy inside the training split:
+  C=0.001  train_cv acc=0.500
+  C=0.01  train_cv acc=0.484
+  C=0.1  train_cv acc=0.518
+  C=1  train_cv acc=0.529
+  C=10  train_cv acc=0.532  <-- used
+
+train_cv n=444  acc=0.532  (this is the training number to read)
+val      n= 96  acc=0.500  balanced=0.503  macro_f1=0.492  majority=0.510
+test     n= 96  acc=0.562  balanced=0.562  macro_f1=0.559  majority=0.500
+
+Cross-validation and the test set stay near chance, so the joined encoder tokens do not carry a usable diagnosis signal.
+wrote experiments/probes/joint_seed0.json
+
+=== stage=fmri seed=42 ===
+stage: fmri
+seed: 42
+split: data/processed/data_splits_seed42.json
+features: 79800
+labels after converting DX_GROUP 1/2 to 0/1: [0, 1]
+train balance: class0=220 class1=224
+empty regions per subject: min=0 median=0 max=56
+time points per subject: min=78 median=176 max=296
+
+penalty chosen by 5-fold accuracy inside the training split:
+  C=0.001  train_cv acc=0.736
+  C=0.01  train_cv acc=0.736
+  C=0.1  train_cv acc=0.736
+  C=1  train_cv acc=0.736  <-- used
+  C=10  train_cv acc=0.736
+
+train_cv n=444  acc=0.736  (this is the training number to read)
+val      n= 96  acc=0.667  balanced=0.666  macro_f1=0.666  majority=0.510
+test     n= 96  acc=0.688  balanced=0.688  macro_f1=0.686  majority=0.500
+
+The correlations predict the diagnosis on held-out people, so the time series contain it and the embedding average is the step that loses it.
+wrote experiments/probes/fmri_seed42.json
+
+=== stage=t1 seed=42 ===
+stage: t1
+seed: 42
+split: data/processed/data_splits_seed42.json
+features: 9600
+labels after converting DX_GROUP 1/2 to 0/1: [0, 1]
+train balance: class0=220 class1=224
+
+penalty chosen by 5-fold accuracy inside the training split:
+  C=0.001  train_cv acc=0.565
+  C=0.01  train_cv acc=0.561
+  C=0.1  train_cv acc=0.567
+  C=1  train_cv acc=0.570  <-- used
+  C=10  train_cv acc=0.561
+
+train_cv n=444  acc=0.570  (this is the training number to read)
+val      n= 96  acc=0.635  balanced=0.635  macro_f1=0.635  majority=0.510
+test     n= 96  acc=0.604  balanced=0.604  macro_f1=0.603  majority=0.500
+
+The test set is above chance and the training cross-validation is not. Read that as a small-sample fluctuation.
+wrote experiments/probes/t1_seed42.json
+
+=== stage=fmri_embed seed=42 ===
+stage: fmri_embed
+seed: 42
+split: data/processed/data_splits_seed42.json
+features: 768
+labels after converting DX_GROUP 1/2 to 0/1: [0, 1]
+train balance: class0=220 class1=224
+
+penalty chosen by 5-fold accuracy inside the training split:
+  C=0.001  train_cv acc=0.516  <-- used
+  C=0.01  train_cv acc=0.509
+  C=0.1  train_cv acc=0.509
+  C=1  train_cv acc=0.511
+  C=10  train_cv acc=0.502
+
+train_cv n=444  acc=0.516  (this is the training number to read)
+val      n= 96  acc=0.490  balanced=0.488  macro_f1=0.487  majority=0.510
+test     n= 96  acc=0.552  balanced=0.552  macro_f1=0.551  majority=0.500
+
+Cross-validation and the test set stay near chance, so the fMRI encoder tokens do not carry a usable diagnosis signal.
+wrote experiments/probes/fmri_embed_seed42.json
+
+=== stage=t1_embed seed=42 ===
+stage: t1_embed
+seed: 42
+split: data/processed/data_splits_seed42.json
+features: 768
+labels after converting DX_GROUP 1/2 to 0/1: [0, 1]
+train balance: class0=220 class1=224
+
+penalty chosen by 5-fold accuracy inside the training split:
+  C=0.001  train_cv acc=0.536
+  C=0.01  train_cv acc=0.543
+  C=0.1  train_cv acc=0.525
+  C=1  train_cv acc=0.552
+  C=10  train_cv acc=0.554  <-- used
+
+train_cv n=444  acc=0.554  (this is the training number to read)
+val      n= 96  acc=0.615  balanced=0.613  macro_f1=0.613  majority=0.510
+test     n= 96  acc=0.542  balanced=0.542  macro_f1=0.541  majority=0.500
+
+Cross-validation and the test set stay near chance, so the T1 encoder tokens do not carry a usable diagnosis signal.
+wrote experiments/probes/t1_embed_seed42.json
+
+=== stage=joint seed=42 ===
+stage: joint
+seed: 42
+split: data/processed/data_splits_seed42.json
+features: 1536
+labels after converting DX_GROUP 1/2 to 0/1: [0, 1]
+train balance: class0=220 class1=224
+
+penalty chosen by 5-fold accuracy inside the training split:
+  C=0.001  train_cv acc=0.558
+  C=0.01  train_cv acc=0.565  <-- used
+  C=0.1  train_cv acc=0.552
+  C=1  train_cv acc=0.540
+  C=10  train_cv acc=0.543
+
+train_cv n=444  acc=0.565  (this is the training number to read)
+val      n= 96  acc=0.542  balanced=0.540  macro_f1=0.538  majority=0.510
+test     n= 96  acc=0.531  balanced=0.531  macro_f1=0.531  majority=0.500
+
+Cross-validation and the test set stay near chance, so the joined encoder tokens do not carry a usable diagnosis signal.
+wrote experiments/probes/joint_seed42.json
+
+=== stage=fmri seed=173 ===
+stage: fmri
+seed: 173
+split: data/processed/data_splits_seed173.json
+features: 79800
+labels after converting DX_GROUP 1/2 to 0/1: [0, 1]
+train balance: class0=220 class1=224
+empty regions per subject: min=0 median=0 max=56
+time points per subject: min=78 median=176 max=296
+
+penalty chosen by 5-fold accuracy inside the training split:
+  C=0.001  train_cv acc=0.719  <-- used
+  C=0.01  train_cv acc=0.703
+  C=0.1  train_cv acc=0.698
+  C=1  train_cv acc=0.694
+  C=10  train_cv acc=0.694
+
+train_cv n=444  acc=0.719  (this is the training number to read)
+val      n= 96  acc=0.802  balanced=0.802  macro_f1=0.802  majority=0.510
+test     n= 96  acc=0.667  balanced=0.667  macro_f1=0.661  majority=0.500
+
+The correlations predict the diagnosis on held-out people, so the time series contain it and the embedding average is the step that loses it.
+wrote experiments/probes/fmri_seed173.json
+
+=== stage=t1 seed=173 ===
+stage: t1
+seed: 173
+split: data/processed/data_splits_seed173.json
+features: 9600
+labels after converting DX_GROUP 1/2 to 0/1: [0, 1]
+train balance: class0=220 class1=224
+
+penalty chosen by 5-fold accuracy inside the training split:
+  C=0.001  train_cv acc=0.525
+  C=0.01  train_cv acc=0.520
+  C=0.1  train_cv acc=0.522
+  C=1  train_cv acc=0.527
+  C=10  train_cv acc=0.527  <-- used
+
+train_cv n=444  acc=0.527  (this is the training number to read)
+val      n= 96  acc=0.573  balanced=0.573  macro_f1=0.572  majority=0.510
+test     n= 96  acc=0.604  balanced=0.604  macro_f1=0.604  majority=0.500
+
+The test set is above chance and the training cross-validation is not. Read that as a small-sample fluctuation.
+wrote experiments/probes/t1_seed173.json
+
+=== stage=fmri_embed seed=173 ===
+stage: fmri_embed
+seed: 173
+split: data/processed/data_splits_seed173.json
+features: 768
+labels after converting DX_GROUP 1/2 to 0/1: [0, 1]
+train balance: class0=220 class1=224
+
+penalty chosen by 5-fold accuracy inside the training split:
+  C=0.001  train_cv acc=0.500
+  C=0.01  train_cv acc=0.516  <-- used
+  C=0.1  train_cv acc=0.511
+  C=1  train_cv acc=0.495
+  C=10  train_cv acc=0.491
+
+train_cv n=444  acc=0.516  (this is the training number to read)
+val      n= 96  acc=0.479  balanced=0.480  macro_f1=0.479  majority=0.510
+test     n= 96  acc=0.469  balanced=0.469  macro_f1=0.468  majority=0.500
+
+Cross-validation and the test set stay near chance, so the fMRI encoder tokens do not carry a usable diagnosis signal.
+wrote experiments/probes/fmri_embed_seed173.json
+
+=== stage=t1_embed seed=173 ===
+stage: t1_embed
+seed: 173
+split: data/processed/data_splits_seed173.json
+features: 768
+labels after converting DX_GROUP 1/2 to 0/1: [0, 1]
+train balance: class0=220 class1=224
+
+penalty chosen by 5-fold accuracy inside the training split:
+  C=0.001  train_cv acc=0.484
+  C=0.01  train_cv acc=0.509
+  C=0.1  train_cv acc=0.507
+  C=1  train_cv acc=0.525
+  C=10  train_cv acc=0.538  <-- used
+
+train_cv n=444  acc=0.538  (this is the training number to read)
+val      n= 96  acc=0.594  balanced=0.593  macro_f1=0.593  majority=0.510
+test     n= 96  acc=0.531  balanced=0.531  macro_f1=0.531  majority=0.500
+
+Cross-validation and the test set stay near chance, so the T1 encoder tokens do not carry a usable diagnosis signal.
+wrote experiments/probes/t1_embed_seed173.json
+
+=== stage=joint seed=173 ===
+stage: joint
+seed: 173
+split: data/processed/data_splits_seed173.json
+features: 1536
+labels after converting DX_GROUP 1/2 to 0/1: [0, 1]
+train balance: class0=220 class1=224
+
+penalty chosen by 5-fold accuracy inside the training split:
+  C=0.001  train_cv acc=0.529
+  C=0.01  train_cv acc=0.529
+  C=0.1  train_cv acc=0.531
+  C=1  train_cv acc=0.536  <-- used
+  C=10  train_cv acc=0.534
+
+train_cv n=444  acc=0.536  (this is the training number to read)
+val      n= 96  acc=0.635  balanced=0.635  macro_f1=0.634  majority=0.510
+test     n= 96  acc=0.469  balanced=0.469  macro_f1=0.469  majority=0.500
+
+Cross-validation and the test set stay near chance, so the joined encoder tokens do not carry a usable diagnosis signal.
+wrote experiments/probes/joint_seed173.json
+
