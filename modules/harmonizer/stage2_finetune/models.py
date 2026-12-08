@@ -10,7 +10,7 @@ from libs.flex_transformer import Block
 from modules.harmonizer.stage1_pretrain.models import get_1d_sincos_pos_embed
 
 # fMRI checkpoint grid is 400 x 11. T1 MAE contributes 1200 tokens.
-N_FMRI_TOKENS = 400 * 11
+N_FMRI_TOKENS = 400 * 18
 N_T1_TOKENS = 1200
 
 
