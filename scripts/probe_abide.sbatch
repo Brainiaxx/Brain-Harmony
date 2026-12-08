@@ -2,11 +2,10 @@
 
 #SBATCH --job-name=probe-abide
 #SBATCH --output=logs/probe.%j.out
-#SBATCH --cpus-per-task=4
-#SBATCH --mem=32G
-#SBATCH --time=12:00:00
+#SBATCH --cpus-per-task=1
+#SBATCH --mem=8G
+#SBATCH --time=03:00:00
 #SBATCH --partition=acltr
-#SBATCH --exclude=cn[3-6,8,12,14-17],desktop[1,3-9,12,15],asus1,asus2,dgx1
 #SBATCH --mail-type=BEGIN,FAIL,END
 
 # Linear probe for seeds 0, 42 and 173:
