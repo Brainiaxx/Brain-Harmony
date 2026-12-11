@@ -1,0 +1,165 @@
+=== BrainHarmonix Stage0 Embedding Extraction ===
+Configuration file: configs/harmonizer/stage0_embed/conf_embed_downstream.py
+=== Starting Training ===
+Activating Environment
+The following values were not passed to `accelerate launch` and had defaults used instead:
+	`--num_cpu_threads_per_process` was set to `48` to improve out-of-box performance
+To avoid this warning pass in values for each of the problematic parameters or run `accelerate config`.
+/home/miejo/.conda/envs/brainharmonix/lib/python3.12/site-packages/accelerate/accelerator.py:302: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  self.scaler = torch.cuda.amp.GradScaler(**kwargs)
+I1211 11:33:34.117634 139831138538048 embedding_downstream.py:39] Process 0 using device: cuda
+2026-12-11 11:33:37,061 - embedding_downstream.py - abide_I_dataset_tr_15:
+  T1_data_dir: data/abide_i/processed/t1
+  fmri_data_dir: data/abide_i/processed/fmri
+  name: AbideI
+  return_ori_length: true
+  split: all
+  splits_file: data/abide_i/processed/data_splits_seed0.json
+  standard_time: 35.28
+  target_num_patches: 18
+  tr_file: data/abide_i/processed/TR.json
+  tr_max: 1.55
+  tr_min: 1.5
+  use_subcortical: false
+abide_I_dataset_tr_167:
+  T1_data_dir: data/abide_i/processed/t1
+  fmri_data_dir: data/abide_i/processed/fmri
+  name: AbideI
+  return_ori_length: true
+  split: all
+  splits_file: data/abide_i/processed/data_splits_seed0.json
+  standard_time: 35.28
+  target_num_patches: 18
+  tr_file: data/abide_i/processed/TR.json
+  tr_max: 1.7
+  tr_min: 1.6
+  use_subcortical: false
+abide_I_dataset_tr_20:
+  T1_data_dir: data/abide_i/processed/t1
+  fmri_data_dir: data/abide_i/processed/fmri
+  name: AbideI
+  return_ori_length: true
+  split: all
+  splits_file: data/abide_i/processed/data_splits_seed0.json
+  standard_time: 35.28
+  target_num_patches: 18
+  tr_file: data/abide_i/processed/TR.json
+  tr_max: 2.05
+  tr_min: 2.0
+  use_subcortical: false
+abide_I_dataset_tr_22:
+  T1_data_dir: data/abide_i/processed/t1
+  fmri_data_dir: data/abide_i/processed/fmri
+  name: AbideI
+  return_ori_length: true
+  split: all
+  splits_file: data/abide_i/processed/data_splits_seed0.json
+  standard_time: 35.28
+  target_num_patches: 18
+  tr_file: data/abide_i/processed/TR.json
+  tr_max: 2.25
+  tr_min: 2.2
+  use_subcortical: false
+abide_I_dataset_tr_25:
+  T1_data_dir: data/abide_i/processed/t1
+  fmri_data_dir: data/abide_i/processed/fmri
+  name: AbideI
+  return_ori_length: true
+  split: all
+  splits_file: data/abide_i/processed/data_splits_seed0.json
+  standard_time: 35.28
+  target_num_patches: 18
+  tr_file: data/abide_i/processed/TR.json
+  tr_max: 2.55
+  tr_min: 2.5
+  use_subcortical: false
+abide_I_dataset_tr_30:
+  T1_data_dir: data/abide_i/processed/t1
+  fmri_data_dir: data/abide_i/processed/fmri
+  name: AbideI
+  return_ori_length: true
+  split: all
+  splits_file: data/abide_i/processed/data_splits_seed0.json
+  standard_time: 35.28
+  target_num_patches: 18
+  tr_file: data/abide_i/processed/TR.json
+  tr_max: 3.05
+  tr_min: 3.0
+  use_subcortical: false
+config_name: conf_embed_downstream
+dataset_name: AbideI
+embed_dim: 768
+encoder:
+  gradient_checkpointing: false
+  img_size: &id001 !!python/tuple
+  - 400
+  - 864
+  name: vit_base_flex
+  patch_size: 48
+encoder_name: vit_base_flex
+eval: false
+exp_category: fmri/ukb_abcd_pretrain
+fmri_pretrain_weights: checkpoints/harmonix-f/model.pth
+hparams: default
+mixed_precision: bf16
+num_workers: 2
+patch_size: 48
+pos_embed:
+  model_args: !!python/object:config_config.Args
+    cls_token: false
+    embed_dim: 768
+    geo_harm: brainharmony_pos_embed/schaefer400_roi_eigenmodes_17n.csv
+    geoh_dim: 200
+    grad_dim: 30
+    gradient: brainharmony_pos_embed/gradient_mapping_400.csv
+    grid_size: !!python/tuple
+    - 400
+    - 18
+    predictor_embed_dim: 384
+    use_pos_embed_decoder: true
+  name: BrainGradient_GeometricHarmonics_Anatomical_400_PosEmbed
+save_root: experiments/stage0_embed/downstream_embed/
+seed: 1234
+signal_size: *id001
+ssl_model:
+  name: jepa_flex
+t1_pretrain_weights: checkpoints/harmonix-s/model.pth
+train:
+  batch_size: 1
+  n_epochs: 1
+use_cls_token: false
+workdir: experiments/stage0_embed/downstream_embed
+
+2026-12-11 11:33:37,135 - datasets.py - AbideI FusionDataset initialized
+2026-12-11 11:33:37,137 - datasets.py - AbideI FusionDataset initialized
+2026-12-11 11:33:37,139 - datasets.py - AbideI FusionDataset initialized
+2026-12-11 11:33:37,141 - datasets.py - AbideI FusionDataset initialized
+2026-12-11 11:33:37,143 - datasets.py - AbideI FusionDataset initialized
+2026-12-11 11:33:37,144 - datasets.py - AbideI FusionDataset initialized
+2026-12-11 11:33:54,955 - utils.py - Keeping the sine/cosine table for pos_embed.emb_h_encoder built at 400 x 18 (7200, 384). Checkpoint table is (4400, 384).
+2026-12-11 11:33:54,955 - utils.py - Keeping the sine/cosine table for pos_embed.emb_h_decoder built at 400 x 18 (7200, 192). Checkpoint table is (4400, 192).
+2026-12-11 11:33:54,997 - embedding_downstream.py - load pretrained weights: _IncompatibleKeys(missing_keys=['pos_embed.emb_h_encoder', 'pos_embed.emb_h_decoder'], unexpected_keys=[])
+2026-12-11 11:34:24,624 - embedding_downstream.py - step_per_epoch before prepare: 40
+2026-12-11 11:34:24,827 - embedding_downstream.py - step_pre_epoch after prepare 0: 40
+2026-12-11 11:34:24,827 - embedding_downstream.py - step_pre_epoch after prepare 1: 33
+2026-12-11 11:34:24,827 - embedding_downstream.py - step_pre_epoch after prepare 2: 440
+2026-12-11 11:34:24,827 - embedding_downstream.py - step_pre_epoch after prepare 3: 1
+2026-12-11 11:34:24,827 - embedding_downstream.py - step_pre_epoch after prepare 4: 61
+2026-12-11 11:34:24,827 - embedding_downstream.py - step_pre_epoch after prepare 5: 61
+2026-12-11 11:34:24,827 - embedding_downstream.py - step_pre_epoch after prepare compare: 40
+2026-12-11 11:34:26,051 - embedding_downstream.py - Start generating, mixed_precision=bf16
+Filtered by TR in [1.5, 1.55): 40 samples remain target tr: 1.5
+Filtered by TR in [1.6, 1.7): 33 samples remain target tr: 1.667
+Filtered by TR in [2.0, 2.05): 440 samples remain target tr: 2.0
+Filtered by TR in [2.2, 2.25): 1 samples remain target tr: 2.2
+Filtered by TR in [2.5, 2.55): 61 samples remain target tr: 2.5
+Filtered by TR in [3.0, 3.05): 61 samples remain target tr: 3.0
+datasets length:
+[40, 33, 440, 1, 61, 61]
+load pretrained weights for t1 encoder: _IncompatibleKeys(missing_keys=[], unexpected_keys=['mask_token', 'decoder_pos_embed', 'decoder_embed.weight', 'decoder_embed.bias', 'decoder_blocks.0.norm1.weight', 'decoder_blocks.0.norm1.bias', 'decoder_blocks.0.attn.qkv.weight', 'decoder_blocks.0.attn.qkv.bias', 'decoder_blocks.0.attn.proj.weight', 'decoder_blocks.0.attn.proj.bias', 'decoder_blocks.0.norm2.weight', 'decoder_blocks.0.norm2.bias', 'decoder_blocks.0.mlp.fc1.weight', 'decoder_blocks.0.mlp.fc1.bias', 'decoder_blocks.0.mlp.fc2.weight', 'decoder_blocks.0.mlp.fc2.bias', 'decoder_blocks.1.norm1.weight', 'decoder_blocks.1.norm1.bias', 'decoder_blocks.1.attn.qkv.weight', 'decoder_blocks.1.attn.qkv.bias', 'decoder_blocks.1.attn.proj.weight', 'decoder_blocks.1.attn.proj.bias', 'decoder_blocks.1.norm2.weight', 'decoder_blocks.1.norm2.bias', 'decoder_blocks.1.mlp.fc1.weight', 'decoder_blocks.1.mlp.fc1.bias', 'decoder_blocks.1.mlp.fc2.weight', 'decoder_blocks.1.mlp.fc2.bias', 'decoder_blocks.2.norm1.weight', 'decoder_blocks.2.norm1.bias', 'decoder_blocks.2.attn.qkv.weight', 'decoder_blocks.2.attn.qkv.bias', 'decoder_blocks.2.attn.proj.weight', 'decoder_blocks.2.attn.proj.bias', 'decoder_blocks.2.norm2.weight', 'decoder_blocks.2.norm2.bias', 'decoder_blocks.2.mlp.fc1.weight', 'decoder_blocks.2.mlp.fc1.bias', 'decoder_blocks.2.mlp.fc2.weight', 'decoder_blocks.2.mlp.fc2.bias', 'decoder_blocks.3.norm1.weight', 'decoder_blocks.3.norm1.bias', 'decoder_blocks.3.attn.qkv.weight', 'decoder_blocks.3.attn.qkv.bias', 'decoder_blocks.3.attn.proj.weight', 'decoder_blocks.3.attn.proj.bias', 'decoder_blocks.3.norm2.weight', 'decoder_blocks.3.norm2.bias', 'decoder_blocks.3.mlp.fc1.weight', 'decoder_blocks.3.mlp.fc1.bias', 'decoder_blocks.3.mlp.fc2.weight', 'decoder_blocks.3.mlp.fc2.bias', 'decoder_blocks.4.norm1.weight', 'decoder_blocks.4.norm1.bias', 'decoder_blocks.4.attn.qkv.weight', 'decoder_blocks.4.attn.qkv.bias', 'decoder_blocks.4.attn.proj.weight', 'decoder_blocks.4.attn.proj.bias', 'decoder_blocks.4.norm2.weight', 'decoder_blocks.4.norm2.bias', 'decoder_blocks.4.mlp.fc1.weight', 'decoder_blocks.4.mlp.fc1.bias', 'decoder_blocks.4.mlp.fc2.weight', 'decoder_blocks.4.mlp.fc2.bias', 'decoder_blocks.5.norm1.weight', 'decoder_blocks.5.norm1.bias', 'decoder_blocks.5.attn.qkv.weight', 'decoder_blocks.5.attn.qkv.bias', 'decoder_blocks.5.attn.proj.weight', 'decoder_blocks.5.attn.proj.bias', 'decoder_blocks.5.norm2.weight', 'decoder_blocks.5.norm2.bias', 'decoder_blocks.5.mlp.fc1.weight', 'decoder_blocks.5.mlp.fc1.bias', 'decoder_blocks.5.mlp.fc2.weight', 'decoder_blocks.5.mlp.fc2.bias', 'decoder_blocks.6.norm1.weight', 'decoder_blocks.6.norm1.bias', 'decoder_blocks.6.attn.qkv.weight', 'decoder_blocks.6.attn.qkv.bias', 'decoder_blocks.6.attn.proj.weight', 'decoder_blocks.6.attn.proj.bias', 'decoder_blocks.6.norm2.weight', 'decoder_blocks.6.norm2.bias', 'decoder_blocks.6.mlp.fc1.weight', 'decoder_blocks.6.mlp.fc1.bias', 'decoder_blocks.6.mlp.fc2.weight', 'decoder_blocks.6.mlp.fc2.bias', 'decoder_blocks.7.norm1.weight', 'decoder_blocks.7.norm1.bias', 'decoder_blocks.7.attn.qkv.weight', 'decoder_blocks.7.attn.qkv.bias', 'decoder_blocks.7.attn.proj.weight', 'decoder_blocks.7.attn.proj.bias', 'decoder_blocks.7.norm2.weight', 'decoder_blocks.7.norm2.bias', 'decoder_blocks.7.mlp.fc1.weight', 'decoder_blocks.7.mlp.fc1.bias', 'decoder_blocks.7.mlp.fc2.weight', 'decoder_blocks.7.mlp.fc2.bias', 'decoder_norm.weight', 'decoder_norm.bias', 'decoder_pred.weight', 'decoder_pred.bias'])
+count: 40, dataloader_idx 0
+count: 73, dataloader_idx 1
+count: 513, dataloader_idx 2
+count: 514, dataloader_idx 3
+count: 575, dataloader_idx 4
+count: 636, dataloader_idx 5
