@@ -18,7 +18,7 @@ def main():
         if sid == 'no_filename': continue
         
         t1_path = os.path.join(PROCESSED_DIR, "t1", f"{sid}_T1.nii.gz")
-        fmri_path = os.path.join(PROCESSED_DIR, "fmri", sid, f"{sid}_Schaefer17n400p.csv.gz")
+        fmri_path = os.path.join(PROCESSED_DIR, "fmri", sid, f"{sid}_Schaefer7n400p.csv.gz")
         
         if os.path.exists(t1_path) and os.path.exists(fmri_path):
             site_id = row.get('SITE_ID', 'Unknown')

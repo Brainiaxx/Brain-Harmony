@@ -50,7 +50,7 @@ def subject_id(item):
 
 
 def series_path(fmri_dir, sid):
-    return fmri_dir / sid / f"{sid}_Schaefer17n400p.csv.gz"
+    return fmri_dir / sid / f"{sid}_Schaefer7n400p.csv.gz"
 
 
 def t1_path(t1_dir, sid):

@@ -37,7 +37,7 @@ TEMPLATE_URL = (
     "tpl-MNI152NLin6Asym_res-01_desc-brain_T1w.nii.gz"
 )
 TEMPLATE_PATH = MODEL_DIR / "mni152nlin6asym_res-01_desc-brain_T1w.nii.gz"
-ATLAS_PATH = MODEL_DIR / "schaefer400_17networks_on_mni_brain.nii.gz"
+ATLAS_PATH = MODEL_DIR / "schaefer400_7networks_on_mni_brain.nii.gz"
 CROP = (slice(6, 173), slice(2, 214), slice(0, 160))  # 182×218×182 -> 167×212×160
 
 
@@ -267,7 +267,7 @@ def save_series(series: np.ndarray, dest: Path) -> None:
 def process_subject(record: dict, work_root: Path) -> str:
     sid = record["sub_id"]
     t1_out = ROOT / "processed" / "t1" / f"{sid}_T1.nii.gz"
-    fmri_out = ROOT / "processed" / "fmri" / sid / f"{sid}_Schaefer17n400p.csv.gz"
+    fmri_out = ROOT / "processed" / "fmri" / sid / f"{sid}_Schaefer7n400p.csv.gz"
     if t1_out.is_file() and fmri_out.is_file():
         return f"skip {record['id']}"
 
@@ -464,7 +464,7 @@ def has_processed_outputs(subject_id: str) -> bool:
     """True when the loader can open both files for this subject."""
     sid = subject_id.split("-")[-1]
     t1 = ROOT / "processed" / "t1" / f"{sid}_T1.nii.gz"
-    fmri = ROOT / "processed" / "fmri" / sid / f"{sid}_Schaefer17n400p.csv.gz"
+    fmri = ROOT / "processed" / "fmri" / sid / f"{sid}_Schaefer7n400p.csv.gz"
     return t1.is_file() and fmri.is_file()
 
 

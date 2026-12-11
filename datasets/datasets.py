@@ -352,7 +352,7 @@ class UKBDataset(fmri_BaseDataset):
         self.seq_length = seq_length
 
         self.use_subcortical = use_subcortical
-        self.cortical_file = f"fMRI.Schaefer17n{n_cortical_rois}p.csv.gz"
+        self.cortical_file = f"fMRI.Schaefer7n{n_cortical_rois}p.csv.gz"
         if use_subcortical:
             self.subcortical_file = f"fMRI.Tian_Subcortex_{self._map_subcortical(n_subcortical_rois)}_3T.csv.gz"
 
@@ -651,7 +651,7 @@ class ABIDE_I_fMRI_Dataset(fmri_BaseDataset):
             NotImplementedError
 
         # Define file patterns
-        self.cortical_file = "Schaefer17n%sp.csv.gz" % n_cortical_rois
+        self.cortical_file = "Schaefer7n%sp.csv.gz" % n_cortical_rois
         if use_subcortical:
             self.subcortical_file = "Tian_Subcortex_S3_3T.csv.gz"
 

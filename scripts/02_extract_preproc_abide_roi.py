@@ -59,7 +59,7 @@ def standardize_t1(t1_path, t1_out, template_path):
     save_t1(warped_array, template, Path(t1_out))
 
 def main():
-    atlas = datasets.fetch_atlas_schaefer_2018(n_rois=400, yeo_networks=17)
+    atlas = datasets.fetch_atlas_schaefer_2018(n_rois=400, yeo_networks=7)
     masker = NiftiLabelsMasker(labels_img=atlas.maps, standardize='zscore_sample', verbose=0)
     template_path = prepare_template()
     
@@ -69,7 +69,7 @@ def main():
         sid = os.path.basename(fmri_path).replace('_func.nii.gz', '')
         t1_path = os.path.join(RAW_DIR, "t1", f"{sid}_brain.mgz")
         
-        fmri_out = os.path.join(PROCESSED_DIR, "fmri", sid, f"{sid}_Schaefer17n400p.csv.gz")
+        fmri_out = os.path.join(PROCESSED_DIR, "fmri", sid, f"{sid}_Schaefer7n400p.csv.gz")
         t1_out = os.path.join(PROCESSED_DIR, "t1", f"{sid}_T1.nii.gz")
 
         # 1. Process fMRI into transposed csv.gz

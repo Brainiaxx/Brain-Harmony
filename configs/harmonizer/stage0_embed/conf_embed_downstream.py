@@ -66,7 +66,7 @@ def get_config():
         grad_dim=30,
         gradient="brainharmony_pos_embed/gradient_mapping_400.csv",
         geoh_dim=200,
-        geo_harm="brainharmony_pos_embed/schaefer400_roi_eigenmodes_17n.csv",
+        geo_harm="brainharmony_pos_embed/schaefer400_roi_eigenmodes.csv",
         use_pos_embed_decoder=True,  # False for downstream tasks, True for pretraining
     )
 
