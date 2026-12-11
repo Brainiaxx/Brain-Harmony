@@ -45,6 +45,7 @@ print(f"Min overlap: {df.overlap.min():.3f}")
 print(f"ROIs with the same number in both orders: {(df.roi_7n == df.roi_17n).sum()} / 400")
 
 existing_eigenmodes = pd.read_csv("../brainharmony_pos_embed/schaefer400_roi_eigenmodes.csv", index_col=0)
-existing_eigenmodes["roi_17n"] = ["ROI_"+str(roi) for roi in df.roi_17n]
-existing_eigenmodes.set_index("roi_17n", inplace=True)
+existing_eigenmodes.index = df.roi_17n
+existing_eigenmodes.sort_index(inplace=True)
+existing_eigenmodes.index = ["ROI_"+str(roi) for roi in existing_eigenmodes.index]
 existing_eigenmodes.to_csv("../brainharmony_pos_embed/schaefer400_roi_eigenmodes_17n.csv")
