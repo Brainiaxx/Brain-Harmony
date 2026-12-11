@@ -66,7 +66,7 @@ order17 = ["VisCent", "VisPeri", "SomMotA", "SomMotB", "DorsAttnA", "DorsAttnB",
            "SalVentAttnB", "LimbicA", "LimbicB", "ContA", "ContB", "ContC", "DefaultA", "DefaultB",
            "DefaultC", "TempPar"]
 colors = dict(zip(order7, ["#781286", "#4682B4", "#00760E", "#C43AFA", "#DCF8A4", "#E69422", "#CD3E4E"]))
-fig, (a, b) = plt.subplots(1, 2, figsize=(13, 5.5), gridspec_kw={"width_ratios": [1, 1.25]})
+fig, (a, b) = plt.subplots(2, 1, figsize=(6, 9))#, gridspec_kw={"width_ratios": [1, 1.25]})
 for n in order7:
     s = df[df.net7 == n]
     a.scatter(s.roi_7n, s.roi_17n, s=9, color=colors[n], label=n,
