@@ -3,6 +3,12 @@ Writes schaefer400_7n_to_17n.csv with one row per 7-network ROI:
 roi_7n, name_7n, roi_17n, name_17n, n_vertices, overlap
 (ROI numbers 1-200 = left hemisphere, 201-400 = right hemisphere; overlap = fraction
 of the 7n parcel's vertices that fall in the matched 17n parcel, 1.0 = identical parcel.)
+
+https://nilearn.github.io/dev/modules/generated/nilearn.datasets.fetch_atlas_schaefer_2018.html
+nilearn fetches from:
+https://github.com/ThomasYeoLab/CBIG/blob/master/stable_projects/brain_parcellation/Schaefer2018_LocalGlobal/Parcellations/Updates/Update_20190916_README.md
+Annotation files are in:
+https://github.com/ThomasYeoLab/CBIG/tree/master/stable_projects/brain_parcellation/Schaefer2018_LocalGlobal/Parcellations/FreeSurfer5.3/fsaverage5/label
 """
 import urllib.request
 from pathlib import Path
